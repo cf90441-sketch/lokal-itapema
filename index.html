@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-size="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lokal – Itapema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guia de bolso caloroso, fácil para criança e para avô
+   IDEA: o pôr do sol de Itapema — céu laranja, vermelho e dourado sobre o mar
+   PICTURE: login com foto do pôr do sol animada; app com cabeçalho em degradê e cards com fotos
+   COLOUR and TYPE: degradê #FFB627→#FF7A1A→#E8342E→#B3124E sobre creme #FFF8F1; Plus Jakarta Sans
+   LAYOUT: app de celular, 5 abas grandes com ícone + nome, atalhos grandes, folhas de detalhe com botões largos */
+:root{color-scheme:light;--sun:linear-gradient(135deg,#FFB627 0%,#FF7A1A 42%,#E8342E 78%,#B3124E 100%);--sunH:linear-gradient(90deg,#FF9A1F,#F2600C 55%,#E8342E);
+--bg:#FFF8F1;--card:#FFFFFF;--ink:#2A1A14;--mute:#6B5249;--line:#F1DFD2;--brand:#C2410C;--brand2:#C2280F;--soft:#FFEBDC;--ok:#0F7B5F;--blue:#1C6FB8}
+:root[data-contrast=on]{--ink:#000;--mute:#2E2019;--line:#8C6A58;--brand:#A63600;--soft:#FFE0C7}
+:root[data-size="1"]{font-size:16px}:root[data-size="2"]{font-size:18.5px}:root[data-size="3"]{font-size:21px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#F3E4D8;color:var(--ink);font:1rem/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #1C6FB8;outline-offset:2px}
+.ic{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 50px rgba(120,40,10,.15)}
+.hidden{display:none!important}
+
+/* ---------- LOGIN ---------- */
+#login{position:relative;min-height:100vh;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+#login .bg{position:absolute;inset:0;background:url(img/sunset.jpg) center/cover;transform:scale(1.15);animation:drift 18s ease-in-out infinite alternate}
+#login .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,182,39,.35) 0%,rgba(242,96,12,.35) 35%,rgba(179,18,78,.75) 75%,rgba(70,10,40,.92) 100%);background-size:100% 160%;animation:sky 10s ease-in-out infinite alternate}
+#login .sunball{position:absolute;left:50%;top:26%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,#FFF3B0 0%,#FFC94A 45%,rgba(255,150,40,0) 70%);filter:blur(1px);animation:rise 4s cubic-bezier(.2,.8,.2,1) both,pulse 4s 4s ease-in-out infinite alternate}
+#login .waves{position:absolute;left:0;right:0;top:34%;height:80px;opacity:.55}
+#login .waves path{animation:wave 7s linear infinite}
+#login .waves path+path{animation-duration:11s;opacity:.6}
+@keyframes drift{to{transform:scale(1.22) translateY(-12px)}}
+@keyframes sky{to{background-position:0 60%}}
+@keyframes rise{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{to{transform:scale(1.08)}}
+@keyframes wave{to{transform:translateX(-200px)}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.l-top{position:relative;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.9rem;letter-spacing:-.04em}
+.logo .pin{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.logo .pin i{width:14px;height:14px;border-radius:50%;background:var(--sun);transform:rotate(45deg)}
+.lang{font-size:.9rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px}
+.l-hero{position:relative;margin-top:auto;padding:0 24px 18px;animation:up .8s .5s both}
+.l-hero h1{font-size:2.35rem;font-weight:800}
+.l-hero p{margin:8px 0 0;font-size:1.05rem;opacity:.92}
+.l-card{position:relative;margin:0 14px 18px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:28px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(60,10,20,.35);animation:up .8s .8s both}
+.field{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:0 14px;min-height:56px;background:#fff;margin-bottom:12px}
+.field:focus-within{border-color:var(--brand)}
+.field input{border:0;outline:0;flex:1;font-size:1.05rem;background:transparent;color:var(--ink);padding:14px 0}
+.field .ic{color:var(--mute)}
+.field button{border:0;background:none;padding:8px;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--mute)}
+.lbl{display:block;font-weight:700;font-size:.95rem;margin:0 0 6px 4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;border:0;font-weight:700;font-size:1.05rem;text-decoration:none;text-align:center;padding:10px 16px}
+.btn.pri{background:var(--sunH);color:#fff;box-shadow:0 10px 24px rgba(226,80,10,.35)}
+.btn.sec{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--brand);border:2px dashed var(--line)}
+.err{color:#B00020;font-weight:600;font-size:.95rem;margin:-4px 0 10px 4px;min-height:1px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.9rem;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:.9rem;color:var(--mute);text-align:center;margin:12px 0 0}
+.link{background:none;border:0;color:var(--brand);font-weight:700;padding:10px 4px;min-height:44px}
+
+/* ---------- APP ---------- */
+#app{padding-bottom:110px}
+.head{background:var(--sun);color:#fff;padding:22px 20px 70px;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
+.head::before{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,243,176,.9) 0 28%,rgba(255,243,176,.25) 29% 48%,transparent 49%)}
+.head .waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.25}
+.toprow{display:flex;justify-content:space-between;align-items:center;position:relative}
+.toprow .logo{font-size:1.5rem}.toprow .logo .pin{width:30px;height:30px}.toprow .logo .pin i{width:11px;height:11px}
+.place{display:flex;align-items:center;gap:6px;background:rgba(90,10,20,.28);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem}
+.place .ic{width:1.1rem;height:1.1rem}
+.hdr-r{display:flex;gap:8px;align-items:center;position:relative}
+.aa{min-width:48px;min-height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(90,10,20,.28);color:#fff;font-weight:800;font-size:1rem}
+.head h1{position:relative;font-size:2rem;font-weight:800;margin-top:18px}
+.head p{position:relative;margin:6px 0 0;font-size:1.05rem;opacity:.95}
+.search{position:relative;margin:-36px 16px 0;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:0 8px 0 16px;min-height:60px;box-shadow:0 12px 30px rgba(140,40,10,.16);border:2px solid transparent}
+.search:focus-within{border-color:var(--brand)}
+.search .ic{color:var(--brand)}
+.search input{border:0;outline:0;flex:1;font-size:1.05rem;padding:14px 0;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--soft);border-radius:14px;min-width:48px;min-height:48px;display:grid;place-items:center;color:var(--brand)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:18px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 12px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.98rem;scroll-snap-align:start;white-space:nowrap}
+.chip .bub{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand)}
+.chip .bub .ic{width:1.15rem;height:1.15rem}
+.chip[aria-pressed=true]{background:var(--sunH);border-color:transparent;color:#fff}
+.chip[aria-pressed=true] .bub{background:rgba(255,255,255,.25);color:#fff}
+.sec{padding:16px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 12px}
+.sec-h h2{font-size:1.35rem;font-weight:800}
+.sec-h small{color:var(--mute);font-size:.9rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:0;border-radius:24px;padding:16px;min-height:120px;text-align:left;color:#fff;box-shadow:0 10px 24px rgba(160,40,10,.18);position:relative;overflow:hidden}
+.tile b{font-size:1.1rem;font-weight:800;line-height:1.2}
+.tile span{font-size:.88rem;opacity:.95}
+.tile .ib{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.tile .ib .ic{width:1.7rem;height:1.7rem}
+.carousel{display:flex;gap:14px;overflow-x:auto;padding:4px 16px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.feat{flex:none;width:250px;height:300px;border-radius:26px;position:relative;overflow:hidden;border:0;padding:0;text-align:left;scroll-snap-align:start;color:#fff;box-shadow:0 12px 26px rgba(120,30,10,.22)}
+.feat .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(50,10,0,.78))}
+.feat .tx{position:absolute;left:14px;right:14px;bottom:14px}
+.feat .tag{background:rgba(255,255,255,.92);color:var(--brand2)}
+.feat h3{font-size:1.3rem;font-weight:800;margin-top:8px}
+.feat p{margin:2px 0 0;font-size:.9rem;opacity:.92}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.875rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand2)}
+.tag .ic{width:.95rem;height:.95rem}
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:10px;text-align:left;width:100%}
+.th{width:92px;height:92px;border-radius:16px;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff}
+.th .ic{width:2.2rem;height:2.2rem}
+.item h3{font-size:1.08rem;font-weight:800}
+.item p{margin:3px 0 6px;color:var(--mute);font-size:.9rem;line-height:1.35}
+.fav{border:0;background:var(--soft);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--brand)}
+.fav[aria-pressed=true]{background:var(--brand);color:#fff}
+.fav[aria-pressed=true] .ic{fill:currentColor}
+.hotel{flex:none;width:270px;background:#fff;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
+.hotel .top{height:110px;background:var(--sun);display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#fff;position:relative}
+.hotel .top .ic{width:2.4rem;height:2.4rem;opacity:.9}
+.hotel .score{background:#fff;color:var(--ink);font-weight:800;border-radius:12px;padding:4px 10px;font-size:.95rem}
+.hotel .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.hotel h3{font-size:1.08rem;font-weight:800}
+.hotel p{margin:0;color:var(--mute);font-size:.88rem}
+.hotel .btn{min-height:50px;margin-top:auto}
+.empty{text-align:center;color:var(--mute);padding:36px 16px;display:grid;justify-items:center;gap:10px}
+.empty .big{width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--brand)}
+.empty .big .ic{width:2.4rem;height:2.4rem}
+.empty b{color:var(--ink);font-size:1.15rem}
+.ph-head{background:var(--sun);color:#fff;padding:26px 20px 22px;border-radius:0 0 28px 28px}
+.ph-head h1{font-size:1.9rem;font-weight:800}.ph-head p{margin:6px 0 0;font-size:1rem;opacity:.95}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:5px;margin:16px 16px 0}
+.seg button{border:0;background:none;min-height:50px;border-radius:14px;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+.seg button[aria-pressed=true]{background:var(--sunH);color:#fff}
+.route{background:#fff;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:14px}
+.route summary{list-style:none;cursor:pointer;padding:16px;display:flex;gap:12px;align-items:center}
+.route summary::-webkit-details-marker{display:none}
+.route .rb{width:56px;height:56px;border-radius:16px;background:var(--sun);color:#fff;display:grid;place-items:center;flex:none}
+.route summary h3{font-size:1.15rem;font-weight:800}.route summary small{color:var(--mute);display:block;font-size:.9rem}
+.route .chev{margin-left:auto;transition:transform .2s}
+.route[open] .chev{transform:rotate(180deg)}
+.route ol{list-style:none;margin:0;padding:0 16px 16px}
+.route li{display:grid;grid-template-columns:4.2rem 18px minmax(0,1fr);gap:10px;padding:10px 0;position:relative}
+.route li b{font-weight:800;color:var(--brand);font-size:1.05rem;white-space:nowrap}
+.route li i{width:14px;height:14px;border-radius:50%;background:var(--sunH);margin-top:6px}
+.route li::after{content:"";position:absolute;left:calc(4.2rem + 16px);top:30px;bottom:-6px;width:2px;background:var(--line)}
+.route li:last-child::after{display:none}
+.route li span{font-weight:600}
+.route li button{border:0;background:none;color:var(--brand);font-weight:700;padding:0;text-align:left;font-size:.9rem;min-height:32px}
+.ev{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.ev .when{background:var(--soft);border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:800;color:var(--brand2);font-size:.95rem;line-height:1.2;padding:8px 4px}
+.ev h3{font-size:1.05rem;font-weight:800}.ev p{margin:3px 0 0;color:var(--mute);font-size:.92rem}
+.mapbox{margin:16px;border-radius:26px;overflow:hidden;border:1.5px solid var(--line);background:#CFE9F2}
+.mapbox svg{display:block;width:100%;height:auto}
+.mpin{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0 16px;font-size:.92rem;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%}
+.prof{display:flex;align-items:center;gap:14px}
+.avatar{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:1.8rem;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--brand)}.stat span{font-size:.85rem;color:var(--mute)}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:6px 14px;margin-bottom:14px}
+.opt{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt .oi{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.opt>div{flex:1 1 140px}.opt b{display:block}.opt small{color:var(--mute);font-size:.88rem}
+.sizes{display:flex;gap:6px;flex:none!important}
+.sizes button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800}
+.sizes button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.switch{width:60px;height:36px;border-radius:999px;border:0;background:#D9C6BA;position:relative;flex:none}
+.switch::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-checked=true]{background:var(--ok)}.switch[aria-checked=true]::after{left:28px}
+.trip{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.trip:last-child{border-bottom:0}
+.trip .oi{width:44px;height:44px;border-radius:14px;background:var(--sun);color:#fff;display:grid;place-items:center;flex:none}
+.trip div{flex:1}.trip small{color:var(--mute);display:block;font-size:.88rem}
+.trip a{font-weight:700;color:var(--brand);min-height:44px;display:flex;align-items:center}
+.note{font-size:.875rem;color:var(--mute);text-align:center;padding:8px 20px 20px}
+
+/* tabs */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -8px 24px rgba(120,40,10,.08)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:18px;font-size:.875rem;font-weight:700;color:var(--mute)}
+.tabs button .ic{width:1.6rem;height:1.6rem}
+.tabs button{font-size:min(.875rem,15px)}
+.tabs button[aria-current=page]{color:var(--brand2);background:var(--soft)}
+.tabs button[aria-current=page] .ic{color:var(--brand)}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(40,10,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;transform:translate(-50%,105%);background:var(--bg);border-radius:28px 28px 0 0;z-index:31;max-height:92vh;overflow-y:auto;transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.open .sheet-bg{opacity:1;pointer-events:auto}.open .sheet{transform:translate(-50%,0)}
+.s-hero{height:220px;background-size:cover;background-position:center;position:relative;display:grid;place-items:center;color:#fff}
+.s-hero>.ic{width:4rem;height:4rem}
+.s-close{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;min-height:48px;padding:0 16px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.s-body{padding:18px 18px 24px}
+.s-body h2{font-size:1.7rem;font-weight:800;margin-top:10px}
+.s-body .where{display:flex;gap:6px;align-items:center;color:var(--mute);margin-top:6px}
+.s-body .where .ic{width:1.1rem;height:1.1rem}
+.s-body p.d{font-size:1.05rem;margin:14px 0}
+.tipbox{background:var(--soft);border-radius:18px;padding:14px;display:flex;gap:12px}
+.tipbox .ic{color:var(--brand)}
+.tipbox b{display:block}
+.acts{display:grid;gap:10px;margin-top:16px}
+.credit{font-size:.82rem;color:var(--mute);margin-top:12px}
+.verified{display:inline-flex;align-items:center;gap:5px;background:#E3F1FB;color:#0E5A94;font-weight:800;font-size:.875rem;padding:4px 10px;border-radius:999px}
+.verified .ic{width:1rem;height:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.form-grid label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.95rem}
+.form-grid input{font:inherit;font-size:1.05rem;min-height:56px;border-radius:16px;border:2px solid var(--line);padding:0 12px;background:#fff;color:var(--ink);width:100%}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px;margin-bottom:10px}
+.stepper b{display:block}.stepper small{color:var(--mute);font-size:.88rem}
+.stepper .ctl{display:flex;align-items:center;gap:12px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.5rem;font-weight:800;color:var(--brand);display:grid;place-items:center}
+.stepper output{font-size:1.4rem;font-weight:800;min-width:1.6em;text-align:center}
+.summary{background:var(--soft);border-radius:18px;padding:14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(30px);background:#2A1A14;color:#fff;padding:14px 20px;border-radius:16px;font-weight:700;opacity:0;transition:.25s;z-index:40;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<!-- ================= LOGIN ================= -->
+<section id="login" aria-label="Entrar no Lokal">
+  <div class="bg" role="img" aria-label="Pôr do sol na praia"></div>
+  <div class="tint"></div>
+  <div class="sunball"></div>
+  <svg class="waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q50 20 100 40 T200 40 T300 40 T400 40 T500 40 T600 40 T700 40 T800 40 T900 40 T1000 40 T1100 40 T1200 40 V80 H0Z" fill="#fff"/><path d="M0 55 Q50 40 100 55 T200 55 T300 55 T400 55 T500 55 T600 55 T700 55 T800 55 T900 55 T1000 55 T1100 55 T1200 55 V80 H0Z" fill="#fff"/></svg>
+  <div class="l-top"><div class="logo"><span class="pin"><i></i></span>lokal</div><span class="lang">Itapema · SC</span></div>
+  <div class="l-hero"><h1>Itapema como quem é daqui.</h1><p>Praias, sabores, passeios e onde ficar — tudo num toque.</p></div>
+  <form class="l-card" id="lform" novalidate>
+    <label class="lbl" for="lemail">E-mail ou celular</label>
+    <div class="field"><svg class="ic"><use href="#i-mail"/></svg><input id="lemail" type="text" autocomplete="username" placeholder="voce@email.com" inputmode="email"></div>
+    <label class="lbl" for="lpass">Senha</label>
+    <div class="field"><svg class="ic"><use href="#i-lock"/></svg><input id="lpass" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" id="eye" aria-label="Mostrar senha"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn pri" type="submit">Entrar <svg class="ic"><use href="#i-arrow"/></svg></button>
+    <div style="text-align:center"><button class="link" type="button" id="forgot">Esqueci minha senha</button></div>
+    <div class="or">ou continue com</div>
+    <div class="row2"><button class="btn sec" type="button" data-social="Google"><svg class="ic" viewBox="0 0 24 24" style="stroke:none"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.9-5.4 3.9-3.3 0-5.9-2.7-5.9-6s2.6-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>Google</button>
+    <button class="btn sec" type="button" data-social="Apple"><svg class="ic" viewBox="0 0 24 24" style="stroke:none"><path fill="#111" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Apple</button></div>
+    <button class="btn ghost" type="button" id="guest" style="margin-top:10px">Só quero olhar (entrar como visitante)</button>
+    <p class="small">Ainda não tem conta? <button class="link" type="button" id="signup">Criar conta grátis</button></p>
+    <p class="small" style="margin-top:2px">Protótipo: qualquer e-mail e senha entram.</p>
+  </form>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+<section class="view" id="v-explorar">
+  <header class="head">
+    <div class="toprow"><div class="logo"><span class="pin"><i></i></span>lokal</div><div class="hdr-r"><span class="place"><svg class="ic"><use href="#i-pin"/></svg>Itapema</span><button class="aa" id="aa" aria-label="Aumentar o tamanho das letras">Aa</button></div></div>
+    <h1 id="hello">Olá!</h1>
+    <p>O que você quer fazer hoje?</p>
+    <svg class="waves" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 Q50 6 100 26 T200 26 T300 26 T400 26 V46 H0Z" fill="#fff"/></svg>
+  </header>
+  <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar praia, comida, pousada…" aria-label="Buscar em Itapema"><button type="button" id="qclear" aria-label="Limpar busca" class="hidden"><svg class="ic"><use href="#i-x"/></svg></button></label>
+  <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+
+  <div id="home">
+    <div class="sec">
+      <div class="sec-h"><h2>Atalhos</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div class="sec" style="padding-bottom:4px"><div class="sec-h"><h2>Imperdíveis em Itapema</h2><small>Deslize para o lado</small></div></div>
+    <div class="carousel" id="feat"></div>
+    <div class="sec" style="padding-bottom:4px" id="reservas"><div class="sec-h"><h2>Reserve onde ficar</h2><small id="hcount"></small></div></div>
+    <div class="carousel" id="hotels"></div>
+    <div class="sec"><div class="sec-h"><h2>Onde comer</h2></div><div class="list" id="eat"></div></div>
+  </div>
+  <div class="sec hidden" id="results"><div class="sec-h"><h2 id="rtitle">Resultados</h2><small id="rcount"></small></div><div class="list" id="rlist"></div></div>
+  <p class="note">Protótipo. Fotos: Wikimedia Commons (autor e licença em cada ficha). Endereços e notas de guias públicos — confirme horários e preços antes de ir.</p>
+</section>
+
+<section class="view" id="v-salvos">
+  <header class="ph-head"><h1>Salvos</h1><p>Seus lugares favoritos de Itapema.</p></header>
+  <div class="sec"><div class="list" id="favlist"></div></div>
+</section>
+
+<section class="view" id="v-mapa">
+  <header class="ph-head"><h1>Mapa</h1><p>Toque numa bolinha para ver o lugar.</p></header>
+  <div class="chips" id="mchips" role="group" aria-label="Filtrar mapa"></div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 360 640" role="img" aria-label="Mapa ilustrativo da orla de Itapema"></svg></div>
+  <div class="legend" id="legend"></div>
+  <p class="note">Mapa ilustrativo, posições aproximadas. Use “Como chegar” na ficha para abrir o GPS.</p>
+</section>
+
+<section class="view" id="v-roteiros">
+  <header class="ph-head"><h1>Roteiros e agenda</h1><p>Dias prontos e o que acontece na cidade.</p></header>
+  <div class="seg" role="group" aria-label="Escolha"><button id="segR" aria-pressed="true"><svg class="ic"><use href="#i-route"/></svg>Roteiros</button><button id="segA" aria-pressed="false"><svg class="ic"><use href="#i-cal"/></svg>Agenda</button></div>
+  <div class="sec" id="routes"></div>
+  <div class="sec hidden" id="agenda"></div>
+</section>
+
+<section class="view" id="v-perfil">
+  <header class="ph-head"><div class="prof"><div class="avatar" id="avatar">V</div><div><h1 id="pname">Visitante</h1><p id="pmail">Explorando Itapema</p></div></div></header>
+  <div class="stats"><div class="stat"><b id="st1">0</b><span>Salvos</span></div><div class="stat"><b id="st2">0</b><span>Reservas</span></div><div class="stat"><b>1</b><span>Cidade</span></div></div>
+  <div class="sec" style="padding-top:0">
+    <div class="sec-h"><h2>Minhas reservas</h2></div>
+    <div class="panel" id="trips"></div>
+    <div class="sec-h"><h2>Facilidades</h2></div>
+    <div class="panel">
+      <div class="opt"><span class="oi"><svg class="ic"><use href="#i-text"/></svg></span><div><b>Tamanho do texto</b><small>Deixe as letras maiores</small></div><div class="sizes" role="group" aria-label="Tamanho do texto"><button data-size="1" aria-label="Texto normal">A</button><button data-size="2" aria-label="Texto grande" style="font-size:1.15rem">A</button><button data-size="3" aria-label="Texto muito grande" style="font-size:1.35rem">A</button></div></div>
+      <div class="opt"><span class="oi"><svg class="ic"><use href="#i-contrast"/></svg></span><div><b>Alto contraste</b><small>Cores mais fortes</small></div><button class="switch" id="contrast" role="switch" aria-checked="false" aria-label="Alto contraste"></button></div>
+    </div>
+    <div class="sec-h"><h2>Ajuda</h2></div>
+    <div class="panel">
+      <a class="opt" href="tel:193" style="text-decoration:none"><span class="oi"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>Emergência na praia</b><small>Bombeiros e guarda-vidas: 193 · SAMU: 192</small></div></a>
+      <div class="opt"><span class="oi"><svg class="ic"><use href="#i-store"/></svg></span><div><b>Tem um negócio em Itapema?</b><small>Fale com a gente: (47) 99794-1799</small></div></div>
+    </div>
+    <button class="btn sec" id="logout"><svg class="ic"><use href="#i-out"/></svg>Sair da conta</button>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Menu principal">
+  <button data-v="explorar"><svg class="ic"><use href="#i-compass"/></svg>Explorar</button>
+  <button data-v="salvos"><svg class="ic"><use href="#i-heart"/></svg>Salvos</button>
+  <button data-v="mapa"><svg class="ic"><use href="#i-map"/></svg>Mapa</button>
+  <button data-v="roteiros"><svg class="ic"><use href="#i-route"/></svg>Roteiros</button>
+  <button data-v="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil</button>
+</nav>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle"></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-beach" viewBox="0 0 24 24"><path d="M3 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0"/><path d="M12 17 8.5 7"/><path d="M3.5 9.5A8 8 0 0 1 17 6.2z"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.8"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 13 11"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h10v2M9 5v14M7 19h4M14 13v-2h6v2M17 11v8M15.5 19h3"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16.5" cy="8" r="2"/><path d="M4 21v-5a4 4 0 0 1 8 0v5M13 21v-4a3.5 3.5 0 0 1 7 0v4"/></symbol>
+</svg>
+
+<script>
+{
+const K={
+ praia:{n:'Praias',i:'beach',c:'#1C8FC4'},
+ comer:{n:'Comer',i:'food',c:'#E2500A'},
+ ficar:{n:'Onde ficar',i:'bed',c:'#B3124E'},
+ passeio:{n:'Passeios',i:'camera',c:'#7A3FC4'},
+ natureza:{n:'Natureza',i:'leaf',c:'#1F8A4C'},
+ noite:{n:'À noite',i:'moon',c:'#33307A'}
+};
+const P=[
+ {id:'meiapraia',n:'Meia Praia',k:'praia',a:'Meia Praia',img:'meiapraia',cr:'César, domínio público',la:-27.124,lo:-48.6025,d:'A praia mais conhecida de Itapema, no extremo sul da cidade. Mar calmo, calçadão e boa estrutura: dá para alugar cadeira e guarda-sol e fazer banana boat, caiaque ou stand up.',tip:'Mar calmo, ótimo para crianças. Surf não é indicado aqui.',tags:['Mar calmo','Família']},
+ {id:'central',n:'Praia Central',k:'praia',a:'Centro',img:'central',cr:'Alexandre Monteiro de Camargo, CC BY-SA 4.0',la:-27.095,lo:-48.6105,d:'A orla do Centro, com hotéis, pousadas, restaurantes e comércio de frente para o mar. Os molhes da Praia Central são um ponto clássico para fotos.',tip:'Boa escolha para quem quer fazer tudo a pé.',tags:['Tudo perto']},
+ {id:'canto',n:'Canto da Praia',k:'praia',a:'Canto da Praia',la:-27.082,lo:-48.5955,d:'A praia mais tranquila da cidade, no lado norte, com vila de pescadores e tradição açoriana. Do bairro se vê toda a orla de Itapema.',tip:'Ótima para famílias e para comer peixe fresco.',tags:['Sossego']},
+ {id:'grossa',n:'Praia Grossa',k:'praia',k2:'natureza',a:'Norte de Itapema',img:'grossa',cr:'Otávio Nogueira, CC BY 2.0',la:-27.066,lo:-48.5875,d:'Praia selvagem cercada por costões e Mata Atlântica. Chega-se por uma trilha de cerca de 20 minutos no meio do mato.',tip:'Leve água e calçado fechado para a trilha.',tags:['Trilha','Selvagem']},
+ {id:'ilhota',n:'Praia da Ilhota',k:'praia',a:'Ilhota (extremo norte)',img:'ilhota',cr:'Renato Soares / MTur Destinos, domínio público',la:-27.054,lo:-48.585,d:'Cerca de 755 metros de areia e água cristalina entre morros e a BR-101. Tem ondas o ano todo e é o principal ponto de surf da cidade.',tip:'Fica a uns 3,5 km do Centro, com acesso pela BR-101.',tags:['Surf','Água cristalina']},
+ {id:'mirante',n:'Mirante do Encanto',k:'passeio',a:'Canto da Praia',img:'vista',cr:'Alexandre Monteiro de Camargo, CC BY-SA 4.0',la:-27.078,lo:-48.5905,d:'Vista de 360° da Costa Esmeralda — um dos pontos mais fotografados do litoral catarinense.',tip:'Vá no fim da tarde para pegar o pôr do sol.',tags:['Vista','Pôr do sol']},
+ {id:'pier',n:'Píer Oporto',k:'passeio',k2:'noite',a:'Meia Praia, divisa com Porto Belo',la:-27.146,lo:-48.594,d:'O mais novo cartão-postal da cidade, na foz do Rio Perequê, bem na divisa com Porto Belo.',tip:'Lugar gostoso para caminhar no fim do dia.',tags:['Pôr do sol']},
+ {id:'suspiro',n:'Ponte do Suspiro',k:'passeio',a:'Entre Canto da Praia e Centro',la:-27.088,lo:-48.602,d:'Ponte de pedra sobre o Rio Vale Verde, no caminho entre a Praia do Canto e a Praia Central.',tip:'Parada rápida para fotos no passeio pela orla.',tags:['Foto']},
+ {id:'letreiro',n:'Letreiro Eu Amo Itapema',k:'passeio',a:'Rua 227 · Calçadão da Meia Praia',la:-27.112,lo:-48.6045,d:'O letreiro mais fotografado da cidade, no calçadão da orla da Meia Praia.',tip:'Cedo de manhã tem menos gente para a foto.',tags:['Foto','Crianças']},
+ {id:'calcadao',n:'Calçadão da Meia Praia',k:'passeio',k2:'noite',a:'Meia Praia',la:-27.118,lo:-48.6035,d:'Orla para caminhar, pedalar e ver o movimento. À noite, bares e restaurantes com música ao vivo deixam a Meia Praia animada.',tip:'Bom para levar as crianças de bicicleta.',tags:['Caminhada','Família']},
+ {id:'sup',n:'Stand up e caiaque',k:'natureza',a:'Meia Praia',la:-27.130,lo:-48.600,d:'O mar calmo da Meia Praia é ótimo para remar. Na orla há aluguel de pranchas de stand up, caiaques e passeio de banana boat.',tip:'Use colete e fique perto da areia.',tags:['Esporte','Mar calmo']},
+ {id:'pirata',n:'Ilha do Pirata',k:'natureza',a:'Entre a Ilhota e a Praia Grossa',la:-27.060,lo:-48.581,d:'Formação de pedras que separa a Ilhota da Praia Grossa. Tem trilha, 16 vias de escalada em blocos de até 12 metros, rapel e vista do litoral.',tip:'Escalada e rapel só com guia ou equipe especializada.',tags:['Aventura','Trilha']},
+ {id:'distretto',n:'Distretto Bar e Trattoria',k:'comer',a:'R. 256, 1035 · Meia Praia',la:-27.1359,lo:-48.6096,ver:true,score:'4,9',src:'Google, 2.265 avaliações',tel:'(47) 99747-8664',wa:'5547997478664',hrs:'Seg a sex 18h–23h30 · Sáb e dom 11h30–14h30 e 18h–23h30',d:'Trattoria italiana com ambiente aconchegante e boa carta de vinhos. Clientes destacam a burrata, o tortei e a pizza de cebola com mignon.',tip:'Faça reserva em datas especiais: o estacionamento na região é difícil.',tags:['Italiano','Verificado']},
+ {id:'alma',n:'Alma Restaurante',k:'comer',a:'R. 292, 139 · Meia Praia',la:-27.1372,lo:-48.5976,tel:'(47) 3514-4953',d:'Gastronomia autoral em ambiente sofisticado, junto ao Sofistic Hotel. Abre para almoço, jantar e até chá da tarde.',tip:'Bom para ocasiões especiais.',tags:['Sofisticado']},
+ {id:'orla',n:'Orla Restaurante e Petiscaria',k:'comer',a:'Orla do Centro',la:-27.0952,lo:-48.6128,tel:'(47) 99226-3465',d:'Petiscos e frutos do mar à beira-mar, aberto o dia todo, das 9h às 23h.',tip:'Bom para petiscar depois da praia.',tags:['Pé na areia','Frutos do mar']},
+ {id:'cabral',n:'Cabral',k:'comer',a:'R. 113, 500 · Centro (e unidade na Meia Praia)',la:-27.0917,lo:-48.6092,tel:'(47) 3368-2387',d:'Frutos do mar com vista para o mar. Paella e lagosta estão entre os pedidos mais lembrados.',tip:'Peça mesa perto da janela.',tags:['Frutos do mar','Vista']},
+ {id:'gustare',n:'Gustare Forneria',k:'comer',a:'R. 288, 354 · Meia Praia',la:-27.133,lo:-48.6015,d:'Forneria para o jantar, abre a partir das 18h30.',tip:'Boa opção para jantar cedo com crianças.',tags:['Pizza','Jantar']},
+ {id:'keamuka',n:'Keamuka',k:'comer',k2:'noite',a:'Meia Praia',la:-27.120,lo:-48.6045,d:'Restaurante bem avaliado, com música ao vivo depois das 20h.',tip:'Chegue antes das 20h para garantir mesa.',tags:['Música ao vivo']},
+ {id:'sofistic',n:'Sofistic Hotel',k:'ficar',a:'R. 292, 139 · Meia Praia',la:-27.1376,lo:-48.5982,score:'9,4',src:'Trip.com',d:'Hotel na Meia Praia, no mesmo prédio do restaurante Alma, com estacionamento coberto.',tags:['Hotel','Meia Praia']},
+ {id:'tri',n:'Tri Hotel Premium Itapema',k:'ficar',a:'R. 256, 1035 · Meia Praia',la:-27.1355,lo:-48.6102,score:'8,8',src:'Trip.com',d:'Hóspedes elogiam o café da manhã, o quarto e a localização. O Distretto funciona anexo ao hotel.',tags:['Hotel','Café da manhã']},
+ {id:'nobile',n:'Nobile Grand Itapema',k:'ficar',a:'R. 321 · Meia Praia',la:-27.141,lo:-48.598,score:'8,8',src:'Booking, via guia Quero Viajar Mais',d:'Hotel na Meia Praia com hidromassagens e sauna.',tags:['Hotel','Lazer']},
+ {id:'hotelmp',n:'Hotel Itapema Meia Praia',k:'ficar',a:'Rua 270, 39 · Meia Praia',la:-27.127,lo:-48.6035,score:'8,3',src:'Booking, via guia Quero Viajar Mais',d:'Hotel com recepção 24 horas, a poucas quadras da praia.',tags:['Hotel']},
+ {id:'bluesea',n:'Blue Sea Hotel',k:'ficar',a:'Rua 1106, 100 · Ilhota',la:-27.0535,lo:-48.5862,d:'Empreendimento novo, pé na areia na Praia da Ilhota.',tags:['Pé na areia','Ilhota']},
+ {id:'terrasol',n:'Pousada Terra do Sol',k:'ficar',a:'R. 282, 236 · Meia Praia',la:-27.1318,lo:-48.6045,d:'A 300 metros da praia. Quartos com varanda, Wi-Fi e estacionamento grátis.',tags:['Pousada','Estacionamento']},
+ {id:'reysol',n:'Pousada Rey Sol',k:'ficar',a:'Rua 321, 49 · Meia Praia',la:-27.1418,lo:-48.5995,tel:'(47) 3261-7700',d:'Pousada no fim da Meia Praia, perto do Píer Oporto.',tags:['Pousada']},
+ {id:'setemares',n:'Hotel Pousada 7 Mares',k:'ficar',a:'Rua 109 O, 777 · Canto da Praia',la:-27.0835,lo:-48.597,tel:'(47) 3368-2247',d:'No sossego do Canto da Praia, perto do Mirante do Encanto.',tags:['Pousada','Sossego']},
+ {id:'beiramar',n:'Hotel Beira Mar',k:'ficar',a:'Av. Nereu Ramos, 1201 · Centro',la:-27.0935,lo:-48.6115,d:'A 200 metros da praia, com piscina e café da manhã.',tags:['Hotel','Piscina']},
+ {id:'solis',n:'Solis Praia Hotel',k:'ficar',a:'R. 155, 44 · Centro',la:-27.0975,lo:-48.6125,tel:'(47) 3368-4595',d:'Hotel no Centro, perto da Praia Central e do comércio.',tags:['Hotel','Centro']}
+];
+const ROUTES=[
+ {n:'Um dia perfeito em Itapema',s:'Para todo mundo · 7 paradas',i:'sun',st:[['08:30','Café e caminhada no Calçadão','calcadao'],['09:30','Foto no letreiro Eu Amo Itapema','letreiro'],['10:00','Stand up ou caiaque na Meia Praia','sup'],['13:00','Almoço de frutos do mar na orla','cabral'],['16:30','Vista do Mirante do Encanto','mirante'],['18:00','Pôr do sol no Píer Oporto','pier'],['20:00','Jantar italiano na Meia Praia','distretto']]},
+ {n:'Natureza e aventura',s:'Para quem gosta de trilha · 5 paradas',i:'leaf',st:[['08:00','Trilha até a Praia Grossa (20 min)','grossa'],['11:00','Ilha do Pirata: trilha e vista','pirata'],['13:00','Almoço tranquilo no Canto da Praia','canto'],['15:30','Surf ou banho na Ilhota','ilhota'],['18:00','Fim de tarde no Mirante do Encanto','mirante']]},
+ {n:'Dia com as crianças',s:'Mar calmo e programa leve · 5 paradas',i:'kids',st:[['09:00','Praia de mar calmo na Meia Praia','meiapraia'],['11:00','Passeio de banana boat','sup'],['15:00','Bicicleta no Calçadão','calcadao'],['17:00','Foto no letreiro','letreiro'],['18:30','Pizza cedo na Gustare','gustare']]}
+];
+const AG=[
+ ['Dez a mar','Temporada de verão','Praias cheias, comércio aberto até tarde e mais opções de passeios. Reserve a hospedagem com antecedência.'],
+ ['31 dez','Virada do ano na orla','A orla da Meia Praia e da Praia Central recebe moradores e turistas para a virada.'],
+ ['Jan','Terno de Reis','Tradição açoriana com cantorias pela cidade no início do ano.'],
+ ['Ano todo','Boi de Mamão','Folclore açoriano com bonecos e música, presente nas festas da cidade.'],
+ ['A confirmar','Festa de Nossa Senhora dos Navegantes','Festa da padroeira de Itapema, ligada à tradição dos pescadores. Confirme a data com a prefeitura.'],
+ ['Abr a nov','Baixa temporada','Menos turistas, clima ameno e preços melhores — tudo continua funcionando.']
+];
+const IMG=n=>'img/'+n+'.jpg';
+const $=s=>document.querySelector(s);
+const svg=(n,c='ic')=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const store={get(k,d){try{const v=localStorage.getItem('lokal-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lokal-'+k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('favs',[]),trips=store.get('trips',[]),user=store.get('user',null);
+let cat='tudo',q='',mcat='tudo';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)};
+const byId=id=>P.find(p=>p.id===id);
+const thumb=p=>p.img?`<div class="th" style="background-image:url(${IMG(p.img)})"></div>`:`<div class="th" style="background:linear-gradient(135deg,${K[p.k].c},#FF9A1F)">${svg(K[p.k].i)}</div>`;
+const card=p=>`<div class="item" role="button" tabindex="0" data-id="${p.id}" aria-label="${p.n}, ${K[p.k].n}">${thumb(p)}<div><h3>${p.n}</h3><p>${p.a}</p><span class="tag">${svg(K[p.k].i)}${K[p.k].n}</span>${p.ver?' <span class="verified">'+svg('check')+'Verificado</span>':''}</div><button class="fav" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="${favs.includes(p.id)?'Remover dos salvos':'Salvar'} ${p.n}">${svg('heart')}</button></div>`;
+
+/* ---- login ---- */
+function enter(name,mail){user={name,mail};store.set('user',user);$('#login').classList.add('hidden');$('#app').classList.remove('hidden');renderAll();go(location.hash.slice(1)||'explorar');window.scrollTo(0,0)}
+$('#lform').addEventListener('submit',e=>{e.preventDefault();const m=$('#lemail').value.trim(),p=$('#lpass').value;
+ if(!m){$('#lerr').textContent='Digite seu e-mail ou celular.';$('#lemail').focus();return}
+ if(!p){$('#lerr').textContent='Digite sua senha.';$('#lpass').focus();return}
+ $('#lerr').textContent='';const nm=m.split('@')[0].replace(/[._\d]+/g,' ').trim();enter(nm?nm.charAt(0).toUpperCase()+nm.slice(1):'Viajante',m)});
+$('#eye').addEventListener('click',()=>{const i=$('#lpass');const s=i.type==='password';i.type=s?'text':'password';$('#eye').setAttribute('aria-label',s?'Esconder senha':'Mostrar senha')});
+$('#guest').addEventListener('click',()=>enter('Visitante',''));
+document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>enter('Viajante','Conta '+b.dataset.social)));
+$('#forgot').addEventListener('click',()=>{$('#lerr').textContent='No app final enviaremos um link para trocar a senha.'});
+$('#signup').addEventListener('click',()=>{$('#lerr').textContent='No app final esta opção abre o cadastro. Por enquanto, entre com qualquer e-mail e senha.'});
+$('#logout').addEventListener('click',()=>{store.set('user',null);user=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#lpass').value='';history.replaceState(null,'',location.pathname);window.scrollTo(0,0)});
+
+/* ---- explorar ---- */
+const CHIPS=[['tudo','Tudo','all'],['praia','Praias','beach'],['comer','Comer','food'],['ficar','Onde ficar','bed'],['passeio','Passeios','camera'],['natureza','Natureza','leaf'],['noite','À noite','moon']];
+function renderChips(){
+ $('#chips').innerHTML=CHIPS.map(([k,n,i])=>`<button class="chip" data-cat="${k}" aria-pressed="${cat===k}"><span class="bub">${svg(i)}</span>${n}</button>`).join('');
+ $('#mchips').innerHTML=CHIPS.filter(c=>c[0]!=='noite').map(([k,n,i])=>`<button class="chip" data-mcat="${k}" aria-pressed="${mcat===k}"><span class="bub">${svg(i)}</span>${n}</button>`).join('');
+}
+const TILES=[['praia','Praias','5 praias para escolher','beach','linear-gradient(135deg,#2BA6D9,#1C6FB8)'],['comer','Comer bem','Restaurantes da cidade','food','linear-gradient(135deg,#FF9A1F,#E2500A)'],['ficar','Reservar hospedagem','Hotéis e pousadas','bed','linear-gradient(135deg,#E8342E,#B3124E)'],['roteiro','Roteiro pronto','Um dia planejado','route','linear-gradient(135deg,#8A4FD1,#4B2A9A)']];
+function renderHome(){
+ $('#hello').textContent='Olá, '+(user&&user.name||'viajante')+'!';
+ $('#tiles').innerHTML=TILES.map(([k,n,s,i,bg])=>`<button class="tile" data-tile="${k}" style="background:${bg}"><span class="ib">${svg(i)}</span><b>${n}</b><span>${s}</span></button>`).join('');
+ const F=['meiapraia','ilhota','mirante','grossa','central'].map(byId);
+ $('#feat').innerHTML=F.map(p=>`<button class="feat" data-id="${p.id}" aria-label="${p.n}"><span class="ph" style="background-image:url(${IMG(p.img)})"></span><span class="tx"><span class="tag">${svg(K[p.k].i)}${K[p.k].n}</span><h3>${p.n}</h3><p>${p.tags.join(' · ')}</p></span></button>`).join('');
+ const H=P.filter(p=>p.k==='ficar');$('#hcount').textContent=H.length+' opções';
+ $('#hotels').innerHTML=H.map(p=>`<div class="hotel"><div class="top">${svg('bed')}${p.score?`<span class="score" aria-label="Nota ${p.score}">${p.score}</span>`:''}</div><div class="bd"><h3>${p.n}</h3><p>${p.a}</p><p>${p.tags.join(' · ')}</p><button class="btn pri" data-book="${p.id}">${svg('cal')}Reservar</button></div></div>`).join('');
+ $('#eat').innerHTML=P.filter(p=>p.k==='comer').map(card).join('');
+}
+function renderResults(){
+ const filtering=cat!=='tudo'||q;$('#home').classList.toggle('hidden',!!filtering);$('#results').classList.toggle('hidden',!filtering);$('#qclear').classList.toggle('hidden',!q);
+ if(!filtering)return;
+ const nq=norm(q);const items=P.filter(p=>(cat==='tudo'||p.k===cat||p.k2===cat)&&(!nq||norm(p.n+' '+p.a+' '+p.d+' '+(p.tags||[]).join(' ')+' '+K[p.k].n).includes(nq)));
+ $('#rtitle').textContent=q?'Resultados para “'+q+'”':CHIPS.find(c=>c[0]===cat)[1];
+ $('#rcount').textContent=items.length+(items.length===1?' lugar':' lugares');
+ $('#rlist').innerHTML=items.length?items.map(card).join(''):`<div class="empty"><span class="big">${svg('search')}</span><b>Nada encontrado</b><span>Tente outra palavra ou toque em “Tudo”.</span></div>`;
+}
+/* ---- salvos ---- */
+function renderFavs(){
+ const items=P.filter(p=>favs.includes(p.id));
+ $('#favlist').innerHTML=items.length?items.map(card).join(''):`<div class="empty"><span class="big">${svg('heart')}</span><b>Nada salvo ainda</b><span>Toque no coração de um lugar para guardar aqui.</span><button class="btn pri" style="max-width:260px" data-go="explorar">${svg('compass')}Explorar lugares</button></div>`;
+}
+/* ---- mapa ---- */
+const X=lo=>(lo+48.635)/0.07*360,Y=la=>(-27.04-la)/0.124*640;
+const pts=a=>a.map(([la,lo])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ');
+const COAST=[[-27.03,-48.578],[-27.048,-48.583],[-27.055,-48.5865],[-27.06,-48.5795],[-27.064,-48.588],[-27.071,-48.582],[-27.078,-48.5895],[-27.084,-48.5985],[-27.090,-48.6075],[-27.097,-48.6115],[-27.106,-48.6085],[-27.118,-48.6045],[-27.130,-48.6005],[-27.142,-48.597],[-27.150,-48.589],[-27.158,-48.576],[-27.17,-48.569],[-27.17,-48.64],[-27.03,-48.64]];
+function renderMap(){
+ const items=P.filter(p=>mcat==='tudo'||p.k===mcat||p.k2===mcat);
+ let s=`<rect width="360" height="640" fill="#BfE3F0"/><path d="M0 0H360V640H0z" fill="url(#gw)" opacity=".5"/><defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#9ED4EA"/></linearGradient></defs>
+ <polygon points="${pts(COAST)}" fill="#FFF3E4" stroke="#E9B88F" stroke-width="2"/>
+ <polyline points="${pts([[-27.03,-48.593],[-27.07,-48.602],[-27.10,-48.621],[-27.17,-48.629]])}" fill="none" stroke="#E0A06C" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+ <text x="${X(-48.627)}" y="${Y(-27.115)}" font-size="13" font-weight="700" fill="#B5743F" transform="rotate(-72 ${X(-48.627)} ${Y(-27.115)})">BR-101</text>
+ <text x="300" y="300" font-size="15" font-weight="700" fill="#2A7FA8" opacity=".7" text-anchor="middle">Mar</text>`;
+ const L=[['Ilhota',-27.050],['Praia Grossa',-27.066],['Canto da Praia',-27.081],['Centro',-27.096],['Meia Praia',-27.124],['Porto Belo',-27.16]];
+ s+=L.map(([n,la])=>`<text x="12" y="${Y(la)+4}" font-size="13" font-weight="800" fill="#7A4A2E">${n}</text>`).join('');
+ s+=items.map(p=>`<g class="mpin" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${X(p.lo)}" cy="${Y(p.la)}" r="16" fill="transparent"/><circle cx="${X(p.lo)}" cy="${Y(p.la)}" r="9" fill="${K[p.k].c}" stroke="#fff" stroke-width="3"/></g>`).join('');
+ $('#map').innerHTML=s;
+ $('#legend').innerHTML=Object.entries(K).filter(([k])=>k!=='noite').map(([k,v])=>`<span><i style="background:${v.c}"></i>${v.n}</span>`).join('');
+}
+/* ---- roteiros/agenda ---- */
+function renderRoutes(){
+ $('#routes').innerHTML=ROUTES.map((r,ix)=>`<details class="route"${ix?'':' open'}><summary><span class="rb">${svg(r.i==='sun'?'star':r.i)}</span><div><h3>${r.n}</h3><small>${r.s}</small></div>${svg('chev','ic chev')}</summary><ol>${r.st.map(([h,t,id])=>`<li><b>${h}</b><i></i><div><span>${t}</span><br><button data-id="${id}">Ver detalhes ›</button></div></li>`).join('')}</ol></details>`).join('');
+ $('#agenda').innerHTML=AG.map(([w,t,d])=>`<div class="ev"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+}
+/* ---- perfil ---- */
+function renderProfile(){
+ const n=user&&user.name||'Visitante';$('#pname').textContent=n;$('#avatar').textContent=n.charAt(0).toUpperCase();$('#pmail').textContent=user&&user.mail||'Explorando Itapema';
+ $('#st1').textContent=favs.length;$('#st2').textContent=trips.length;
+ $('#trips').innerHTML=trips.length?trips.map((t,i)=>`<div class="trip"><span class="oi">${svg('bed')}</span><div><b>${t.n}</b><small>${fmt(t.ci)} a ${fmt(t.co)} · ${t.ad} adulto${t.ad>1?'s':''}${t.ch?` e ${t.ch} criança${t.ch>1?'s':''}`:''}</small></div><a href="${bookUrl(t)}" target="_blank" rel="noopener">Ver</a></div>`).join(''):`<div class="empty" style="padding:20px 8px"><b>Nenhuma reserva ainda</b><span>Escolha onde ficar em Explorar.</span><button class="btn pri" style="max-width:260px" data-tile="ficar">${svg('bed')}Ver hospedagens</button></div>`;
+ document.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===document.documentElement.dataset.size));
+ $('#contrast').setAttribute('aria-checked',document.documentElement.dataset.contrast==='on');
+}
+function renderAll(){renderChips();renderHome();renderResults();renderFavs();renderMap();renderRoutes();renderProfile()}
+
+/* ---- sheets ---- */
+const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+p.a+' Itapema SC');
+function openSheet(html){$('#sheet').innerHTML=html;$('#phone').classList.add('open');$('#sheet').scrollTop=0;setTimeout(()=>{const c=$('#sClose');c&&c.focus()},50)}
+const closeSheet=()=>$('#phone').classList.remove('open');
+const closeBtn=`<button class="s-close" id="sClose">${svg('x')}Fechar</button>`;
+function openPlace(id){
+ const p=byId(id);if(!p)return;if(p.k==='ficar')return openBook(id);
+ const on=favs.includes(id);
+ openSheet(`<div class="s-hero" style="${p.img?`background-image:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.25)),url(${IMG(p.img)})`:`background:linear-gradient(135deg,${K[p.k].c},#FF9A1F)`}">${p.img?'':svg(K[p.k].i)}${closeBtn}</div>
+ <div class="s-body"><span class="tag">${svg(K[p.k].i)}${K[p.k].n}</span>${p.ver?' <span class="verified">'+svg('check')+'Verificado</span>':''}
+ <h2 id="sTitle">${p.n}</h2><div class="where">${svg('pin')}${p.a}, Itapema</div>
+ ${p.score?`<p style="margin:10px 0 0;font-weight:800;color:var(--brand)">${svg('star')} ${p.score} <span style="font-weight:500;color:var(--mute)">· ${p.src}</span></p>`:''}
+ <p class="d">${p.d}</p>
+ ${p.tip?`<div class="tipbox">${svg('bulb')}<div><b>Dica de quem é daqui</b>${p.tip}</div></div>`:''}
+ ${p.hrs?`<div class="tipbox" style="margin-top:10px;background:#fff;border:1.5px solid var(--line)">${svg('cal')}<div><b>Horário</b>${p.hrs}</div></div>`:''}
+ <div class="acts">
+  <a class="btn pri" href="${maps(p)}" target="_blank" rel="noopener">${svg('nav')}Como chegar</a>
+  ${p.wa?`<a class="btn sec" href="https://wa.me/${p.wa}?text=${encodeURIComponent('Olá! Vi vocês no app Lokal e gostaria de fazer uma reserva.')}" target="_blank" rel="noopener">${svg('phone')}Reservar mesa no WhatsApp</a>`:p.tel?`<a class="btn sec" href="tel:+55${p.tel.replace(/\D/g,'')}">${svg('phone')}Ligar ${p.tel}</a>`:''}
+  <button class="btn sec" data-fav="${p.id}" aria-pressed="${on}">${svg('heart')}${on?'Salvo ✓ (toque para remover)':'Salvar nos favoritos'}</button>
+ </div>
+ ${p.img?`<p class="credit">Foto: ${p.cr} · Wikimedia Commons</p>`:''}</div>`);
+}
+/* booking */
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>{const [y,m,d]=s.split('-');return d+'/'+m};
+const nights=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const bookUrl=t=>`https://www.booking.com/searchresults.pt-br.html?ss=${encodeURIComponent(t.n+' Itapema')}&checkin=${t.ci}&checkout=${t.co}&group_adults=${t.ad}&group_children=${t.ch}&no_rooms=1`;
+let bk=null;
+function openBook(id){
+ const p=byId(id);bk={id,n:p.n,ci:addDays(7),co:addDays(10),ad:2,ch:0};
+ openSheet(`<div class="s-hero" style="background:var(--sun)">${svg('bed')}${closeBtn}</div>
+ <div class="s-body"><span class="tag">${svg('bed')}Onde ficar</span>
+ <h2 id="sTitle">${p.n}</h2><div class="where">${svg('pin')}${p.a}, Itapema</div>
+ ${p.score?`<p style="margin:10px 0 0;font-weight:800;color:var(--brand)">${svg('star')} ${p.score} <span style="font-weight:500;color:var(--mute)">· ${p.src}</span></p>`:''}
+ <p class="d">${p.d}</p>
+ <h3 style="font-size:1.2rem;font-weight:800">1. Quando você vai?</h3>
+ <div class="form-grid"><label>Chegada<input type="date" id="bci" value="${bk.ci}" min="${addDays(0)}"></label><label>Saída<input type="date" id="bco" value="${bk.co}" min="${addDays(1)}"></label></div>
+ <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:10px">2. Quantas pessoas?</h3>
+ <div class="stepper"><div><b>Adultos</b><small>13 anos ou mais</small></div><div class="ctl"><button data-step="ad" data-d="-1" aria-label="Menos um adulto">−</button><output id="oad">2</output><button data-step="ad" data-d="1" aria-label="Mais um adulto">+</button></div></div>
+ <div class="stepper"><div><b>Crianças</b><small>Até 12 anos</small></div><div class="ctl"><button data-step="ch" data-d="-1" aria-label="Menos uma criança">−</button><output id="och">0</output><button data-step="ch" data-d="1" aria-label="Mais uma criança">+</button></div></div>
+ <h3 style="font-size:1.2rem;font-weight:800;margin:16px 0 10px">3. Confira e reserve</h3>
+ <div class="summary" id="bsum"></div>
+ <div class="acts">
+  <a class="btn pri" id="bgo" target="_blank" rel="noopener">${svg('ext')}Ver preços e reservar</a>
+  ${p.tel?`<a class="btn sec" href="tel:+55${p.tel.replace(/\D/g,'')}">${svg('phone')}Ligar ${p.tel}</a>`:''}
+  <button class="btn sec" id="bsave">${svg('cal')}Guardar na minha viagem</button>
+ </div>
+ <p class="credit">Você termina a reserva e o pagamento no site parceiro (Booking.com). No app final, hospedagens parceiras poderão reservar direto pelo Lokal.</p></div>`);
+ updBook();
+}
+function updBook(){
+ if(!bk)return;const n=nights(bk.ci,bk.co);
+ $('#oad').textContent=bk.ad;$('#och').textContent=bk.ch;
+ $('#bsum').innerHTML=n>0?`${svg('check')}<span>${fmt(bk.ci)} a ${fmt(bk.co)} · ${n} noite${n>1?'s':''} · ${bk.ad} adulto${bk.ad>1?'s':''}${bk.ch?` e ${bk.ch} criança${bk.ch>1?'s':''}`:''}</span>`:`<span style="color:#B00020">A saída precisa ser depois da chegada.</span>`;
+ const ok=n>0;$('#bgo').href=ok?bookUrl(bk):'#';$('#bgo').setAttribute('aria-disabled',!ok);$('#bgo').style.opacity=ok?1:.5;
+}
+
+/* ---- favs ---- */
+function toggleFav(id){const had=favs.includes(id);favs=had?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);toast(had?'Removido dos salvos':'Salvo! Veja na aba Salvos');renderHome();renderResults();renderFavs();renderProfile();if($('#phone').classList.contains('open')&&!bk)openPlace(id)}
+
+/* ---- nav ---- */
+function go(v){
+ if(!document.getElementById('v-'+v))v='explorar';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(v==='perfil')renderProfile();
+ window.scrollTo(0,0);
+}
+function setView(v){if(location.hash.slice(1)===v)go(v);else location.hash=v}
+
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const f=t.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+ const tb=t.closest('.tabs button');if(tb){setView(tb.dataset.v);return}
+ const g=t.closest('[data-go]');if(g){setView(g.dataset.go);return}
+ const c=t.closest('[data-cat]');if(c){cat=c.dataset.cat;renderChips();renderResults();return}
+ const mc=t.closest('[data-mcat]');if(mc){mcat=mc.dataset.mcat;renderChips();renderMap();return}
+ const ti=t.closest('[data-tile]');if(ti){const k=ti.dataset.tile;if(k==='roteiro'){setView('roteiros');return}
+  if(k==='ficar'&&!t.closest('#v-explorar')){setView('explorar')}
+  cat=k;renderChips();renderResults();if(location.hash.slice(1)!=='explorar')setView('explorar');setTimeout(()=>$('#results').scrollIntoView({behavior:'smooth'}),60);return}
+ const bkb=t.closest('[data-book]');if(bkb){openBook(bkb.dataset.book);return}
+ const st=t.closest('[data-step]');if(st&&bk){const k=st.dataset.step,d=+st.dataset.d;const min=k==='ad'?1:0,max=k==='ad'?10:6;bk[k]=Math.max(min,Math.min(max,bk[k]+d));updBook();return}
+ if(t.closest('#bsave')&&bk){if(nights(bk.ci,bk.co)<=0)return;trips=[...trips.filter(x=>x.id!==bk.id),{...bk}];store.set('trips',trips);renderProfile();toast('Guardado em Perfil › Minhas reservas');return}
+ if(t.closest('#bgo')&&$('#bgo').getAttribute('aria-disabled')==='true'){e.preventDefault();return}
+ const o=t.closest('[data-id]');if(o){bk=null;openPlace(o.dataset.id);return}
+ if(t.id==='sheetBg'||t.closest('#sClose')){closeSheet();bk=null;return}
+ const sz=t.closest('.sizes button');if(sz){document.documentElement.dataset.size=sz.dataset.size;store.set('size',sz.dataset.size);renderProfile();return}
+ if(t.closest('#aa')){const s=document.documentElement.dataset.size;const n=s==='3'?'1':String(+s+1);document.documentElement.dataset.size=n;store.set('size',n);toast(n==='1'?'Letras no tamanho normal':n==='2'?'Letras grandes':'Letras bem grandes');return}
+ if(t.closest('#contrast')){const on=document.documentElement.dataset.contrast!=='on';document.documentElement.dataset.contrast=on?'on':'off';store.set('contrast',on);renderProfile();return}
+ if(t.closest('#segR')||t.closest('#segA')){const a=!!t.closest('#segA');$('#segA').setAttribute('aria-pressed',a);$('#segR').setAttribute('aria-pressed',!a);$('#agenda').classList.toggle('hidden',!a);$('#routes').classList.toggle('hidden',a);return}
+});
+document.addEventListener('change',e=>{if(!bk)return;if(e.target.id==='bci'){bk.ci=e.target.value;if(nights(bk.ci,bk.co)<=0){const d=new Date(bk.ci);d.setDate(d.getDate()+1);bk.co=iso(d);$('#bco').value=bk.co}updBook()}if(e.target.id==='bco'){bk.co=e.target.value;updBook()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();bk=null}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.item,.mpin')){e.preventDefault();openPlace(e.target.dataset.id)}});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();renderResults()});
+$('#qclear').addEventListener('click',()=>{$('#q').value='';q='';renderResults();$('#q').focus()});
+window.addEventListener('hashchange',()=>{if(user)go(location.hash.slice(1))});
+
+document.documentElement.dataset.size=store.get('size','1');
+document.documentElement.dataset.contrast=store.get('contrast',false)?'on':'off';
+renderChips();
+if(user){enter(user.name,user.mail)}
+}
+</script>
+</body>
+</html>
