@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Lokal – Itapema</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -155,7 +156,18 @@ a{color:inherit}
 .route li:last-child::after{display:none}
 .route li button{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;font-weight:600;font-size:.9rem;min-height:36px}
 .mapbox{margin:8px 16px 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#DCEBF2}
-.mapbox svg{display:block;width:100%;height:auto}
+.mapbox{position:relative}
+#map{height:min(64vh,560px);width:100%;background:#E8EEF0;font-family:Inter,system-ui,sans-serif}
+.lk-pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
+.lk-pin svg{transform:rotate(45deg);width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lk-me{width:18px;height:18px;border-radius:50%;background:#1A73E8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-content{margin:12px 14px;font:inherit;font-size:1rem}
+.lk-pop b{display:block;font-size:1.02rem}.lk-pop span{color:var(--mute);font-size:.9rem}
+.lk-pop button{display:block;margin-top:8px;min-height:44px;width:100%;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:22px!important}
+.mapme{position:absolute;right:12px;bottom:24px;z-index:500;min-height:48px;padding:0 16px;border-radius:999px;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);font-weight:700;display:flex;align-items:center;gap:8px}
+.mapme .ic{width:1.2rem;height:1.2rem;color:#1A73E8}
 .mpin{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 16px 0;font-size:.9rem;color:var(--mute)}
 .legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%}
@@ -271,9 +283,9 @@ a{color:inherit}
 <section class="view" id="v-mapa">
   <header class="ph-head"><h1>Mapa</h1><p>Toque em um ponto para abrir o lugar.</p></header>
   <div class="pills" id="mchips" style="padding:0 16px 8px" role="group" aria-label="Filtrar mapa"></div>
-  <div class="mapbox"><svg id="map" viewBox="0 0 360 600" role="img" aria-label="Mapa ilustrativo da orla de Itapema"></svg></div>
+  <div class="mapbox"><div id="map" role="region" aria-label="Mapa de Itapema"></div><button class="mapme" id="mapme" type="button"><svg class="ic"><use href="#i-nav"/></svg>Onde estou</button></div>
   <div class="legend" id="legend"></div>
-  <p class="note">Mapa ilustrativo, posições aproximadas. Use “Como chegar” na ficha para abrir o GPS.</p>
+  <p class="note">Mapa: © OpenStreetMap e CARTO. Toque em “Como chegar” na ficha para abrir o GPS.</p>
 </section>
 
 <section class="view" id="v-roteiros">
@@ -353,6 +365,7 @@ a{color:inherit}
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
 </svg>
 
+<script src="vendor/leaflet.js"></script>
 <script>
 {
 const K={
@@ -528,17 +541,22 @@ const X=lo=>(lo+48.628)/0.058*360,Y=la=>(-27.066-la)/0.088*600;
 const pts=a=>a.map(([la,lo])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ');
 const COAST=[[-27.06,-48.601],[-27.07,-48.597],[-27.0765,-48.5932],[-27.0795,-48.5885],[-27.0835,-48.5905],[-27.0868,-48.5948],[-27.0895,-48.6015],[-27.0925,-48.6095],[-27.097,-48.6125],[-27.1015,-48.6145],[-27.11,-48.6105],[-27.12,-48.6065],[-27.13,-48.6015],[-27.137,-48.5935],[-27.1435,-48.5842],[-27.148,-48.574],[-27.16,-48.57],[-27.16,-48.64],[-27.06,-48.64]];
 const MC=[['tudo','Tudo'],['praia','Praias'],['comer','Restaurantes'],['ficar','Hospedagem'],['passeio','Passeios'],['mercado','Mercados']];
+let LM=null,LG=null,ME=null;
 function renderMap(){
  $('#mchips').innerHTML=MC.map(([k,n])=>`<button class="pill" data-mcat="${k}" aria-pressed="${mcat===k}">${n}</button>`).join('');
- const items=P.filter(p=>p.la&&(mcat==='tudo'||p.k===mcat||p.k2===mcat));
- let s=`<rect width="360" height="600" fill="#D7E9F1"/><polygon points="${pts(COAST)}" fill="#F6F3EE" stroke="#D9CFC2" stroke-width="1.5"/>
- <text x="300" y="250" font-size="13" font-weight="600" fill="#5B8AA3" text-anchor="middle" font-family="Inter,sans-serif">Oceano</text>`;
- const L=[['Ilhota',-27.0745,-48.6],['Praia Grossa',-27.085,-48.6015],['Canto da Praia',-27.0925,-48.6165],['Centro',-27.103,-48.621],['Meia Praia',-27.124,-48.614],['Porto Belo',-27.153,-48.592]];
- s+=L.map(([n,la,lo])=>`<text x="${X(lo)}" y="${Y(la)}" font-size="12" font-weight="700" fill="#5A5048" text-anchor="end" font-family="Inter,sans-serif">${n}</text>`).join('');
- s+=items.map(p=>`<g class="mpin" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}"><circle cx="${X(p.lo)}" cy="${Y(p.la)}" r="16" fill="transparent"/><circle cx="${X(p.lo)}" cy="${Y(p.la)}" r="7.5" fill="${K[p.k].c}" stroke="#fff" stroke-width="2.5"/></g>`).join('');
- $('#map').innerHTML=s;
  $('#legend').innerHTML=['praia','comer','ficar','passeio','natureza','mercado'].map(k=>`<span><i style="background:${K[k].c}"></i>${K[k].n}</span>`).join('');
+ if(!window.L)return;
+ if(!LM){LM=L.map('map',{zoomControl:true,attributionControl:true,tap:true}).setView([-27.11,-48.605],13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(LM);
+  LG=L.layerGroup().addTo(LM);
+  LM.on('popupopen',ev=>{const b=ev.popup.getElement().querySelector('[data-id]');if(b){b.onclick=()=>{LM.closePopup();openPlace(b.dataset.id)};b.focus()}})}
+ LG.clearLayers();
+ const items=P.filter(p=>p.la&&(mcat==='tudo'||p.k===mcat||p.k2===mcat));
+ items.forEach(p=>{const ic=L.divIcon({className:'',html:`<div class="lk-pin" style="background:${K[p.k].c}"><svg><use href="#i-${K[p.k].i}"/></svg></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]});
+  L.marker([p.la,p.lo],{icon:ic,title:p.n,alt:p.n,keyboard:true}).bindPopup(`<div class="lk-pop"><b>${esc(p.n)}</b><span>${esc(p.a)}</span><button data-id="${p.id}">Ver detalhes</button></div>`).addTo(LG)});
+ if(items.length)LM.fitBounds(L.latLngBounds(items.map(p=>[p.la,p.lo])).pad(.12),{maxZoom:15});
 }
+function mapResize(){if(LM)setTimeout(()=>{LM.invalidateSize();if(!LM._fitted){renderMap();LM._fitted=1}},60)}
 /* ---- agenda / roteiros ---- */
 function renderAgenda(){
  const list=upcoming().filter(e=>evc==='todos'||e.c===evc);
@@ -618,7 +636,7 @@ function go(v){
  if(!document.getElementById('v-'+v))v='explorar';
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- if(v==='perfil')renderProfile();
+ if(v==='perfil')renderProfile();if(v==='mapa')mapResize();
  window.scrollTo(0,0);
 }
 function setView(v){if(location.hash.slice(1)===v)go(v);else location.hash=v}
@@ -629,6 +647,7 @@ document.addEventListener('click',e=>{
  const g=t.closest('[data-go]');if(g){setView(g.dataset.go);return}
  const c=t.closest('[data-cat]');if(c){cat=c.dataset.cat;q='';$('#q').value='';renderCats();renderResults();if(location.hash.slice(1)!=='explorar')setView('explorar');window.scrollTo(0,0);return}
  const mc=t.closest('[data-mcat]');if(mc){mcat=mc.dataset.mcat;renderMap();return}
+ if(t.closest('#mapme')){if(!navigator.geolocation||!LM){toast('Localização indisponível');return}toast('Procurando você…');navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];if(ME)ME.setLatLng(ll);else ME=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="lk-me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:'Você está aqui'}).addTo(LM);LM.setView(ll,15)},()=>toast('Não consegui sua localização. Libere o GPS no navegador.'),{enableHighAccuracy:true,timeout:10000});return}
  const ec=t.closest('[data-evc]');if(ec){evc=ec.dataset.evc;renderAgenda();return}
  const st=t.closest('[data-step]');if(st&&bk){const k=st.dataset.step,d=+st.dataset.d;const min=k==='ad'?1:0,max=k==='ad'?10:6;bk[k]=Math.max(min,Math.min(max,bk[k]+d));updBook();return}
  if(t.closest('#bsave')&&bk){if(nights(bk.ci,bk.co)<=0)return;trips=[...trips.filter(x=>x.id!==bk.id),{...bk}];store.set('trips',trips);renderProfile();toast('Guardado em Perfil › Minhas reservas');return}
