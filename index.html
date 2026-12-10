@@ -285,7 +285,7 @@ a{color:inherit}
   <div class="pills" id="mchips" style="padding:0 16px 8px" role="group" aria-label="Filtrar mapa"></div>
   <div class="mapbox"><div id="map" role="region" aria-label="Mapa de Itapema"></div><button class="mapme" id="mapme" type="button"><svg class="ic"><use href="#i-nav"/></svg>Onde estou</button></div>
   <div class="legend" id="legend"></div>
-  <p class="note">Mapa: © OpenStreetMap e CARTO. Toque em “Como chegar” na ficha para abrir o GPS.</p>
+  <p class="note">Mapa: © colaboradores do OpenStreetMap. Toque em “Como chegar” na ficha para abrir o GPS.</p>
 </section>
 
 <section class="view" id="v-roteiros">
@@ -547,7 +547,7 @@ function renderMap(){
  $('#legend').innerHTML=['praia','comer','ficar','passeio','natureza','mercado'].map(k=>`<span><i style="background:${K[k].c}"></i>${K[k].n}</span>`).join('');
  if(!window.L)return;
  if(!LM){LM=L.map('map',{zoomControl:true,attributionControl:true,tap:true}).setView([-27.11,-48.605],13);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(LM);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LM);
   LG=L.layerGroup().addTo(LM);
   LM.on('popupopen',ev=>{const b=ev.popup.getElement().querySelector('[data-id]');if(b){b.onclick=()=>{LM.closePopup();openPlace(b.dataset.id)};b.focus()}})}
  LG.clearLayers();
@@ -556,7 +556,7 @@ function renderMap(){
   L.marker([p.la,p.lo],{icon:ic,title:p.n,alt:p.n,keyboard:true}).bindPopup(`<div class="lk-pop"><b>${esc(p.n)}</b><span>${esc(p.a)}</span><button data-id="${p.id}">Ver detalhes</button></div>`).addTo(LG)});
  if(items.length)LM.fitBounds(L.latLngBounds(items.map(p=>[p.la,p.lo])).pad(.12),{maxZoom:15});
 }
-function mapResize(){if(LM)setTimeout(()=>{LM.invalidateSize();if(!LM._fitted){renderMap();LM._fitted=1}},60)}
+function mapResize(){if(LM)setTimeout(()=>{LM.invalidateSize();if(!LM._fitted){LM._fitted=1;renderMap()}},200)}
 /* ---- agenda / roteiros ---- */
 function renderAgenda(){
  const list=upcoming().filter(e=>evc==='todos'||e.c===evc);
