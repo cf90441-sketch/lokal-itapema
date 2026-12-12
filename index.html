@@ -231,6 +231,27 @@ a{color:inherit}
 .stepper output{font-size:1.15rem;font-weight:600;min-width:1.4em;text-align:center}
 .summary{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
 .summary .ic{color:var(--ok)}
+.cup{display:inline-flex;align-items:center;gap:6px;background:var(--acc2);color:#fff;border-radius:999px;padding:5px 11px;font-weight:700;font-size:.875rem}
+.cup .ic{width:1rem;height:1rem}
+.pc .cup{position:absolute;left:12px;bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.tg.cupt{background:var(--accsoft);border-color:#FBD3BC;color:var(--acc2)}
+.coupon{margin-top:16px;border:2px dashed var(--acc);border-radius:16px;padding:16px;background:var(--accsoft)}
+.coupon .ct{display:flex;align-items:center;gap:10px;color:var(--acc2);font-weight:800;font-size:1.25rem}
+.coupon .ct .ic{width:1.6rem;height:1.6rem}
+.coupon p{margin:6px 0 12px;color:#4A3A30}
+.coupon small{display:block;color:var(--mute);margin-top:10px;font-size:.875rem}
+.ticket{margin:4px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.ticket .tt{background:linear-gradient(120deg,#F59E0B,#E4570F 55%,#9F1239);color:#fff;padding:18px 18px 16px}
+.ticket .tt small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;font-size:.875rem}
+.ticket .tt b{display:block;font-size:1.9rem;line-height:1.1;margin-top:4px}
+.ticket .tt span{display:block;margin-top:4px;font-weight:600}
+.ticket .tb{padding:18px;text-align:center;position:relative;border-top:2px dashed var(--line)}
+.ticket .qr{width:180px;height:180px;margin:0 auto;display:block}
+.ticket .qr svg{width:100%;height:100%}
+.ticket .code{font:800 1.6rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;margin-top:12px}
+.ticket .rule{color:var(--mute);font-size:.92rem;margin-top:6px}
+.used{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:999px;background:#E7F5EF;color:var(--ok);font-weight:700}
+.demo{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF8DB;border:1px solid #F1DE8A;color:#5C4A00;font-size:.92rem;text-align:left}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:40;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -298,6 +319,7 @@ a{color:inherit}
 <section class="view" id="v-perfil">
   <header class="ph-head"><h1>Perfil</h1></header>
   <div class="prof"><div class="avatar" id="avatar">V</div><div><h2 id="pname" style="font-size:1.3rem">Visitante</h2><p id="pmail" style="margin:2px 0 0;color:var(--mute)">Explorando Itapema</p></div></div>
+  <h2 class="h2s">Meus cupons</h2><div class="list" id="mycups"></div>
   <h2 class="h2s">Minhas reservas</h2><div class="list" id="trips"></div>
   <h2 class="h2s">Acessibilidade</h2>
   <div class="list">
@@ -362,10 +384,12 @@ a{color:inherit}
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
 <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
 </svg>
 
 <script src="vendor/leaflet.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script>
 {
 const K={
@@ -391,10 +415,10 @@ const P=[
  {id:'calcadao',n:'Calçadão da Meia Praia',k:'passeio',k2:'noite',a:'Meia Praia',la:-27.118,lo:-48.6065,d:'Orla plana para caminhar, correr e pedalar — do Centro ao Píer Oporto são cerca de 5,9 km. À noite, bares e restaurantes com música ao vivo.',tip:'Bom para levar as crianças de bicicleta.',tags:['Caminhada','Família']},
  {id:'sup',n:'Stand up e caiaque',k:'natureza',a:'Meia Praia',la:-27.13,lo:-48.6,d:'O mar calmo da Meia Praia é ótimo para remar. Na orla há aluguel de pranchas, caiaques e passeio de banana boat.',tip:'Use colete e fique perto da areia.',tags:['Esporte','Mar calmo']},
  {id:'pirata',n:'Ilha do Pirata',k:'natureza',a:'Entre a Ilhota e a Praia Grossa',la:-27.081,lo:-48.5915,d:'Formação de pedras entre a Ilhota e a Praia Grossa. Tem trilha, 16 vias de escalada em blocos de até 12 metros, rapel e vista do litoral.',tip:'Escalada e rapel só com guia ou equipe especializada.',tags:['Aventura','Trilha']},
- {id:'distretto',n:'Distretto Bar e Trattoria',k:'comer',a:'R. 256, 1035 · Meia Praia',la:-27.1359,lo:-48.6096,ver:true,score:'4,9',src:'Google, 2.265 avaliações',tel:'(47) 99747-8664',wa:'5547997478664',hrs:'Seg a sex 18h–23h30 · Sáb e dom 11h30–14h30 e 18h–23h30',d:'Trattoria italiana com ambiente aconchegante e boa carta de vinhos. Clientes destacam a burrata, o tortei e a pizza de cebola com mignon.',tip:'Faça reserva em datas especiais: estacionar na região é difícil.',tags:['Italiano']},
+ {id:'distretto',cup:{t:'10% OFF',s:'10% de desconto na conta',r:'De segunda a quinta, no jantar. 1 cupom por mesa.',ate:'2027-02-28'},n:'Distretto Bar e Trattoria',k:'comer',a:'R. 256, 1035 · Meia Praia',la:-27.1359,lo:-48.6096,ver:true,score:'4,9',src:'Google, 2.265 avaliações',tel:'(47) 99747-8664',wa:'5547997478664',hrs:'Seg a sex 18h–23h30 · Sáb e dom 11h30–14h30 e 18h–23h30',d:'Trattoria italiana com ambiente aconchegante e boa carta de vinhos. Clientes destacam a burrata, o tortei e a pizza de cebola com mignon.',tip:'Faça reserva em datas especiais: estacionar na região é difícil.',tags:['Italiano']},
  {id:'alma',n:'Alma Restaurante',k:'comer',a:'R. 292, 139 · Meia Praia',la:-27.1372,lo:-48.5976,tel:'(47) 3514-4953',d:'Gastronomia autoral em ambiente sofisticado, junto ao Sofistic Hotel. Abre para almoço, jantar e chá da tarde.',tip:'Bom para ocasiões especiais.',tags:['Autoral']},
  {id:'orla',n:'Orla Restaurante e Petiscaria',k:'comer',a:'Orla do Centro',la:-27.0952,lo:-48.6128,tel:'(47) 99226-3465',d:'Petiscos e frutos do mar à beira-mar, aberto o dia todo, das 9h às 23h.',tip:'Bom para petiscar depois da praia.',tags:['Pé na areia','Frutos do mar']},
- {id:'cabral',n:'Cabral',k:'comer',a:'R. 113, 500 · Centro',la:-27.0917,lo:-48.6092,tel:'(47) 3368-2387',d:'Frutos do mar com vista para o mar. Paella e lagosta estão entre os pedidos mais lembrados. Tem unidade também na Meia Praia (Av. Nereu Ramos, 3313).',tip:'Peça mesa perto da janela.',tags:['Frutos do mar','Vista']},
+ {id:'cabral',cup:{t:'Sobremesa grátis',s:'Uma sobremesa da casa por mesa',r:'Em pedidos a partir de R$ 150. 1 cupom por mesa.',ate:'2027-02-28'},n:'Cabral',k:'comer',a:'R. 113, 500 · Centro',la:-27.0917,lo:-48.6092,tel:'(47) 3368-2387',d:'Frutos do mar com vista para o mar. Paella e lagosta estão entre os pedidos mais lembrados. Tem unidade também na Meia Praia (Av. Nereu Ramos, 3313).',tip:'Peça mesa perto da janela.',tags:['Frutos do mar','Vista']},
  {id:'gustare',n:'Gustare Forneria',k:'comer',a:'R. 288, 354 · Meia Praia',la:-27.134,lo:-48.6025,d:'Forneria para o jantar, abre a partir das 18h30.',tip:'Boa opção para jantar cedo com crianças.',tags:['Pizza','Jantar']},
  {id:'keamuka',n:'Keamuka',k:'comer',k2:'noite',a:'Meia Praia',la:-27.121,lo:-48.6055,d:'Restaurante bem avaliado, com música ao vivo depois das 20h.',tip:'Chegue antes das 20h para garantir mesa.',tags:['Música ao vivo']},
  {id:'sofistic',n:'Sofistic Hotel',k:'ficar',a:'R. 292, 139 · Meia Praia',la:-27.1376,lo:-48.5982,score:'9,4',src:'Trip.com',d:'Hotel na Meia Praia, no mesmo prédio do restaurante Alma, com estacionamento coberto.',tags:['Hotel']},
@@ -408,9 +432,9 @@ const P=[
  {id:'beiramar',n:'Hotel Beira Mar',k:'ficar',a:'Av. Nereu Ramos, 1201 · Centro',la:-27.104,lo:-48.6135,d:'A 200 metros da praia, com piscina e café da manhã.',tags:['Hotel','Piscina']},
  {id:'solis',n:'Solis Praia Hotel',k:'ficar',a:'R. 155, 44 · Centro',la:-27.0995,lo:-48.6148,tel:'(47) 3368-4595',d:'Hotel no Centro, perto da Praia Central e do comércio.',tags:['Hotel','Centro']},
  {id:'vivapark',n:'Vivapark Porto Belo',k:'passeio',k2:'natureza',a:'Av. Gov. Celso Ramos com a BR-101 · Porto Belo',la:-27.1623,lo:-48.6037,hrs:'Parque: todos os dias, 8h–20h · Restaurantes fecham às segundas',d:'Bairro-parque projetado pelo escritório de Jaime Lerner, na entrada de Porto Belo, a poucos minutos da Meia Praia. A área de parque é aberta ao público e gratuita: dois lagos, espreguiçadeiras, sombra, área pet, estação de trabalho ao ar livre, quadras esportivas e o PlayAcqua, um parquinho com canais, cascatas e jatos de água para as crianças. Tem também uma área de gastronomia com o Ovelheiro, o Buddha Rasa, a Cremeliê e outros restaurantes.',tip:'Bom programa para dia nublado ou fim de tarde com as crianças e o cachorro. Leve roupa de trocar para os pequenos: o PlayAcqua molha.',tags:['Grátis','Família','Pet']},
- {id:'buddharasa',n:'Buddha Rasa Café Bistrô',k:'comer',a:'Av. Silvio Camargo · Vivapark, Porto Belo',la:-27.16274,lo:-48.60353,tel:'(47) 99697-3022',hrs:'Ter a sáb 9h–23h · Dom 9h–16h · Seg fechado',d:'Bistrô de cozinha asiática dentro do Vivapark: lámen, poke, sucos naturais e sobremesas.',tags:['Asiático','No parque']},
- {id:'ovelheiro',n:'O Ovelheiro – Viva Park',k:'comer',a:'Vivapark · Porto Belo',la:-27.16289,lo:-48.60359,tel:'(47) 99642-4963',hrs:'Ter a sex 11h–15h e 17h–23h · Sáb 11h–16h e 17h–23h · Dom 11h–16h e 17h–22h · Seg fechado',d:'Restaurante de carnes na área de gastronomia do Vivapark, com pratos feitos, cortes para dividir e hambúrgueres.',tags:['Carnes','Hambúrguer','No parque']},
- {id:'cremelie',n:'Cremeliê Vivapark',k:'comer',a:'Av. Silvio Camargo · Vivapark, Porto Belo',la:-27.16276,lo:-48.60367,tel:'(47) 98406-8216',hrs:'Ter e qua 10h–20h · Qui a dom 9h–20h · Seg fechado',d:'Cafeteria com doces, tortas e salgados, com vista para o parque.',tip:'Em dia cheio os pedidos podem demorar; vá com calma.',tags:['Café','Doces','No parque']},
+ {id:'buddharasa',cup:{t:'Suco grátis',s:'Um suco natural na compra de um prato',r:'Todos os dias de funcionamento. 1 por pessoa.',ate:'2027-02-28'},n:'Buddha Rasa Café Bistrô',k:'comer',a:'Av. Silvio Camargo · Vivapark, Porto Belo',la:-27.16274,lo:-48.60353,tel:'(47) 99697-3022',hrs:'Ter a sáb 9h–23h · Dom 9h–16h · Seg fechado',d:'Bistrô de cozinha asiática dentro do Vivapark: lámen, poke, sucos naturais e sobremesas.',tags:['Asiático','No parque']},
+ {id:'ovelheiro',cup:{t:'15% OFF',s:'15% de desconto no almoço',r:'De terça a sexta, das 11h às 15h. Não vale com outras promoções.',ate:'2027-01-31'},n:'O Ovelheiro – Viva Park',k:'comer',a:'Vivapark · Porto Belo',la:-27.16289,lo:-48.60359,tel:'(47) 99642-4963',hrs:'Ter a sex 11h–15h e 17h–23h · Sáb 11h–16h e 17h–23h · Dom 11h–16h e 17h–22h · Seg fechado',d:'Restaurante de carnes na área de gastronomia do Vivapark, com pratos feitos, cortes para dividir e hambúrgueres.',tags:['Carnes','Hambúrguer','No parque']},
+ {id:'cremelie',cup:{t:'10% OFF',s:'10% de desconto no café',r:'Em pedidos a partir de R$ 40. 1 cupom por pessoa.',ate:'2027-02-28'},n:'Cremeliê Vivapark',k:'comer',a:'Av. Silvio Camargo · Vivapark, Porto Belo',la:-27.16276,lo:-48.60367,tel:'(47) 98406-8216',hrs:'Ter e qua 10h–20h · Qui a dom 9h–20h · Seg fechado',d:'Cafeteria com doces, tortas e salgados, com vista para o parque.',tip:'Em dia cheio os pedidos podem demorar; vá com calma.',tags:['Café','Doces','No parque']},
  {id:'gastrovp',n:'Gastronomia Vivapark',k:'comer',a:'Av. Silvio Camargo · Vivapark, Porto Belo',la:-27.16301,lo:-48.60368,hrs:'Ter a dom 8h–23h · Seg fechado',d:'Espaço de gastronomia do Vivapark com vários restaurantes juntos e um cardápio único, no estilo praça de alimentação. Tem opções para todo mundo, inclusive massas da Gustare.',tip:'Bom para grupos e famílias em que cada um quer comer uma coisa.',tags:['Vários restaurantes','Família','No parque']},
  {id:'koch',n:'Supermercados Koch',k:'mercado',a:'Av. Nereu Ramos, 3855 · Meia Praia',la:-27.128,lo:-48.6075,d:'Rede catarinense com várias lojas em Itapema. A da Meia Praia fica no Calçadão Praia Shopping, dá para ir a pé da orla. O grupo tem também o Komprão Koch Atacadista na cidade.',tip:'Para compras grandes da temporada, o atacadista costuma sair mais em conta.',tags:['Supermercado','Rede']},
  {id:'mpsuper',n:'Meia Praia Supermercados',k:'mercado',a:'Av. Nereu Ramos, 5445 · Meia Praia',la:-27.1405,lo:-48.6,d:'Supermercado tradicional da Meia Praia, na avenida principal, aberto desde 1998.',tags:['Supermercado','Local']},
@@ -481,13 +505,18 @@ let cat='tudo',q='',mcat='tudo',evc='todos',bk=null;
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)};
 const byId=id=>P.find(p=>p.id===id);
+let cups=store.get('cups',[]);
+const cupBadge=p=>p.cup?`<span class="cup">${svg('ticket')}${esc(p.cup.t)}</span>`:'';
+const fmtFull=s=>{const d=new Date(s+'T12:00');return d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const mkCode=id=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return 'LK-'+id.slice(0,3).toUpperCase()+'-'+s};
+const qrSvg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],DS=['dom','seg','ter','qua','qui','sex','sáb'];
 const MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const plainBg=p=>`background:linear-gradient(135deg,${K[p.k].c},#2b2b2b)`;
 const heart=p=>`<button class="heart" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="${favs.includes(p.id)?'Remover dos salvos':'Salvar'} ${esc(p.n)}">${svg('heart')}</button>`;
-const card=p=>`<div class="pc" role="button" tabindex="0" data-id="${p.id}" aria-label="${esc(p.n)}"><div class="ph${p.img?'':' plain'}" style="${p.img?`background-image:url(${W(p.img)})`:plainBg(p)}">${p.img?'':svg(K[p.k].i)}${p.ver?'<span class="badge">Verificado</span>':''}${heart(p)}</div><h3>${esc(p.n)}</h3><p>${esc(p.a)}</p>${p.score?`<div class="rate">${svg('star')}${p.score} <span style="color:var(--mute);font-weight:400">· ${esc(p.src)}</span></div>`:`<p>${(p.tags||[]).join(' · ')}</p>`}</div>`;
-const rowc=p=>`<div class="row" role="button" tabindex="0" data-id="${p.id}" aria-label="${esc(p.n)}">${p.img?`<div class="th" style="background-image:url(${W(p.img)})"></div>`:`<div class="th" style="${plainBg(p)}">${svg(K[p.k].i)}</div>`}<div><h3>${esc(p.n)}</h3><p>${esc(p.a)}</p><div class="tagline">${p.ver?'<span class="tg ver">Verificado</span>':''}${(p.tags||[]).slice(0,2).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</div></div>${svg('right','ic chev')}</div>`;
+const card=p=>`<div class="pc" role="button" tabindex="0" data-id="${p.id}" aria-label="${esc(p.n)}"><div class="ph${p.img?'':' plain'}" style="${p.img?`background-image:url(${W(p.img)})`:plainBg(p)}">${p.img?'':svg(K[p.k].i)}${p.ver?'<span class="badge">Verificado</span>':''}${cupBadge(p)}${heart(p)}</div><h3>${esc(p.n)}</h3><p>${esc(p.a)}</p>${p.score?`<div class="rate">${svg('star')}${p.score} <span style="color:var(--mute);font-weight:400">· ${esc(p.src)}</span></div>`:`<p>${(p.tags||[]).join(' · ')}</p>`}</div>`;
+const rowc=p=>`<div class="row" role="button" tabindex="0" data-id="${p.id}" aria-label="${esc(p.n)}">${p.img?`<div class="th" style="background-image:url(${W(p.img)})"></div>`:`<div class="th" style="${plainBg(p)}">${svg(K[p.k].i)}</div>`}<div><h3>${esc(p.n)}</h3><p>${esc(p.a)}</p><div class="tagline">${p.cup?`<span class="tg cupt">Cupom: ${esc(p.cup.t)}</span>`:''}${p.ver?'<span class="tg ver">Verificado</span>':''}${(p.tags||[]).slice(0,2).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</div></div>${svg('right','ic chev')}</div>`;
 
 /* ---- login ---- */
 function enter(name,mail){user={name,mail};store.set('user',user);$('#login').classList.add('hidden');$('#app').classList.remove('hidden');renderAll();go(location.hash.slice(1)||'explorar');window.scrollTo(0,0)}
@@ -502,7 +531,7 @@ $('#forgot').addEventListener('click',()=>{$('#lerr').textContent='No app final 
 $('#signup').addEventListener('click',()=>{$('#lerr').textContent='No app final esta opção abre o cadastro. Por enquanto, entre com qualquer e-mail e senha.'});
 
 /* ---- explorar ---- */
-const CATS=[['tudo','Destaques','spark'],['praia','Praias','beach'],['comer','Restaurantes','food'],['ficar','Hospedagem','bed'],['passeio','Passeios','camera'],['natureza','Natureza','leaf'],['mercado','Mercados','cart'],['carro','Carros','car'],['noite','À noite','music']];
+const CATS=[['tudo','Destaques','spark'],['praia','Praias','beach'],['comer','Restaurantes','food'],['cupom','Cupons','ticket'],['ficar','Hospedagem','bed'],['passeio','Passeios','camera'],['natureza','Natureza','leaf'],['mercado','Mercados','cart'],['carro','Carros','car'],['noite','À noite','music']];
 function renderCats(){$('#cats').innerHTML=CATS.map(([k,n,i])=>`<button class="cat" data-cat="${k}" aria-pressed="${cat===k}">${svg(i)}${n}</button>`).join('')}
 const upcoming=()=>{const t=new Date();t.setHours(0,0,0,0);return EV.filter(e=>new Date((e.e||e.d)+'T12:00')>=t).sort((a,b)=>a.d.localeCompare(b.d))};
 const evRow=e=>{const dt=new Date(e.d+'T12:00');const now=new Date();now.setHours(0,0,0,0);const ongoing=e.e&&dt<now;const de=e.e?new Date(e.e+'T12:00'):null;
@@ -519,6 +548,8 @@ function renderHome(){
  <div class="sec"><div class="sec-h"><h2>Agenda do verão</h2><button data-go="roteiros">Ver tudo</button></div><div class="evmini">${nx.map(evRow).join('')}</div></div>
  <div class="sec"><div class="sec-h"><h2>Onde ficar</h2><button data-cat="ficar">Ver ${H.length}</button></div></div>
  <div class="rail">${H.slice(0,6).map(card).join('')}</div>
+ <div class="sec"><div class="sec-h"><h2>Cupons de desconto</h2><button data-cat="cupom">Ver todos</button></div><p style="margin:-6px 0 12px;color:var(--mute)">Exclusivos para quem chega pelo Lokal.</p></div>
+ <div class="rail">${P.filter(p=>p.cup).map(card).join('')}</div>
  <div class="sec"><div class="sec-h"><h2>Onde comer</h2><button data-cat="comer">Ver todos</button></div>${E.slice(0,4).map(rowc).join('')}</div>
  <div class="sec"><div class="sec-h"><h2>Serviços úteis</h2></div><div class="svc">
   <button data-cat="mercado">${svg('cart')}<b>Mercados</b><span>Supermercados e compras</span></button>
@@ -530,7 +561,7 @@ function renderHome(){
 function renderResults(){
  const filtering=cat!=='tudo'||q;$('#home').classList.toggle('hidden',!!filtering);$('#results').classList.toggle('hidden',!filtering);
  if(!filtering)return;
- const nq=norm(q);const items=P.filter(p=>(cat==='tudo'||p.k===cat||p.k2===cat)&&(!nq||norm(p.n+' '+p.a+' '+p.d+' '+(p.tags||[]).join(' ')+' '+K[p.k].n).includes(nq)));
+ const nq=norm(q);const items=P.filter(p=>(cat==='tudo'||p.k===cat||p.k2===cat||(cat==='cupom'&&p.cup))&&(!nq||norm(p.n+' '+p.a+' '+p.d+' '+(p.tags||[]).join(' ')+' '+K[p.k].n).includes(nq)));
  const title=q?`Resultados para “${esc(q)}”`:CATS.find(c=>c[0]===cat)[1];
  const withImg=items.filter(p=>p.img),noImg=items.filter(p=>!p.img);
  $('#results').innerHTML=`<div class="sec"><div class="sec-h"><h2>${title}</h2><span style="color:var(--mute)">${items.length} ${items.length===1?'lugar':'lugares'}</span></div></div>`+
@@ -578,6 +609,7 @@ function renderRoutes(){
 function renderProfile(){
  const n=user&&user.name||'Visitante';$('#pname').textContent=n;$('#avatar').textContent=n.charAt(0).toUpperCase();$('#pmail').textContent=user&&user.mail||'Explorando Itapema';
  $('#trips').innerHTML=trips.length?trips.map(t=>`<div class="opt">${svg('bed')}<div><b>${esc(t.n)}</b><small>${fmt(t.ci)} a ${fmt(t.co)} · ${t.ad} adulto${t.ad>1?'s':''}${t.ch?` e ${t.ch} criança${t.ch>1?'s':''}`:''}</small></div><a href="${bookUrl(t)}" target="_blank" rel="noopener" style="font-weight:700;min-height:44px;display:flex;align-items:center">Ver</a></div>`).join(''):`<div class="opt">${svg('bed')}<div><b>Nenhuma reserva ainda</b><small>Escolha onde ficar em Explorar.</small></div><button class="pill" data-cat="ficar">Ver</button></div>`;
+ $('#mycups').innerHTML=cups.length?cups.map(c=>{const p=byId(c.id);return p?`<button class="opt" data-cupshow="${c.id}" style="width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left">${svg('ticket')}<div><b>${esc(p.cup.t)} · ${esc(p.n)}</b><small>${c.used?'Usado':'Válido até '+fmtFull(p.cup.ate)} · ${c.code}</small></div>${svg('right','ic chev')}</button>`:''}).join(''):`<div class="opt">${svg('ticket')}<div><b>Nenhum cupom ainda</b><small>Restaurantes com cupom têm o selo laranja.</small></div><button class="pill" data-cat="cupom">Ver</button></div>`;
  document.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===document.documentElement.dataset.size));
  $('#contrast').setAttribute('aria-checked',document.documentElement.dataset.contrast==='on');
 }
@@ -588,11 +620,25 @@ const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 function openSheet(html){$('#sheet').innerHTML=html;$('#phone').classList.add('open');$('#sheet').scrollTop=0;setTimeout(()=>{const c=$('#sClose');c&&c.focus()},50)}
 const closeSheet=()=>{$('#phone').classList.remove('open');bk=null};
 const topBar=p=>`<div class="s-top"><button id="sClose">${svg('back')}Voltar</button>${p?`<button data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}">${svg('heart')}${favs.includes(p.id)?'Salvo':'Salvar'}</button>`:''}</div>`;
+function couponBox(p){const mine=cups.find(c=>c.id===p.id);
+ return `<div class="coupon"><div class="ct">${svg('ticket')}${esc(p.cup.t)}</div><p><b>${esc(p.cup.s)}</b> para quem vem pelo Lokal.</p>
+ <button class="btn pri" data-cupget="${p.id}">${mine?'Ver meu cupom':'Pegar cupom'}</button><small>${esc(p.cup.r)} Válido até ${fmtFull(p.cup.ate)}.</small></div>`}
+function getCoupon(id){let c=cups.find(x=>x.id===id);if(!c){c={id,code:mkCode(id),at:Date.now(),used:false};cups=[...cups,c];store.set('cups',cups);renderProfile();renderHome();toast('Cupom guardado em Perfil › Meus cupons')}openTicket(id)}
+function openTicket(id){const p=byId(id),c=cups.find(x=>x.id===id);if(!p||!c)return;
+ openSheet(`<div class="s-body" style="padding-top:16px"><div class="s-top" style="position:static;margin-bottom:14px"><button id="sClose">${svg('back')}Voltar</button></div>
+ <h2 id="sTitle" style="font-size:1.4rem;margin-bottom:12px">Seu cupom</h2>
+ <div class="ticket"><div class="tt"><small>Cupom Lokal</small><b>${esc(p.cup.t)}</b><span>${esc(p.n)}</span></div>
+ <div class="tb"><div class="qr" aria-label="QR code do cupom">${qrSvg('LOKAL|'+c.code+'|'+p.id)}</div><div class="code">${c.code}</div>
+ <div class="rule">${esc(p.cup.s)} · válido até ${fmtFull(p.cup.ate)}</div><div class="rule">${esc(p.cup.r)}</div>
+ ${c.used?`<div class="used">${svg('check')}Usado em ${new Date(c.used).toLocaleDateString('pt-BR')}</div>`:''}
+ <div class="demo"><b>Cupom de teste.</b> Este restaurante ainda não é parceiro do Lokal; o desconto não vale de verdade.</div></div></div>
+ <p style="color:var(--mute);margin:16px 0 4px">Na hora de pagar, mostre esta tela ao garçom ou no caixa. O restaurante lê o QR code ou digita o código.</p></div>
+ <div class="s-bar${c.used?' one':''}"><a class="btn sec" href="${maps(p)}" target="_blank" rel="noopener">${svg('nav')}Como chegar</a>${c.used?'':`<button class="btn dark" data-cupuse="${id}">Já usei</button>`}</div>`)}
 function openPlace(id){
  const p=byId(id);if(!p)return;if(p.k==='ficar')return openBook(id);
  openSheet(`<div class="s-hero" style="${p.img?`background-image:url(${W(p.img)})`:plainBg(p)}">${p.img?'':svg(K[p.k].i)}${topBar(p)}</div>
  <div class="s-body"><div class="tagline" style="margin-top:0"><span class="tg">${K[p.k].n}</span>${p.ver?'<span class="tg ver">Verificado pelo restaurante</span>':''}</div>
- <h2 id="sTitle" style="margin-top:10px">${esc(p.n)}</h2><div class="s-sub">${esc(p.a)}${p.la?', Itapema':''}</div>
+ <h2 id="sTitle" style="margin-top:10px">${esc(p.n)}</h2><div class="s-sub">${esc(p.a)}${p.la&&!/Porto Belo|Balneário/.test(p.a)?', Itapema':''}</div>
  ${p.score?`<div class="s-rate">${svg('star')}${p.score} <span style="color:var(--mute);font-weight:400">· ${esc(p.src)}</span></div>`:''}
  <p class="d">${esc(p.d)}</p>
  <div class="info">
@@ -600,6 +646,7 @@ function openPlace(id){
   <div class="inf">${svg('pin')}<div><b>Endereço</b><span>${esc(p.a)}</span></div></div>
   ${p.tel?`<div class="inf">${svg('phone')}<div><b>Telefone</b><a href="tel:+55${p.tel.replace(/\D/g,'')}">${p.tel}</a></div></div>`:''}
  </div>
+ ${p.cup?couponBox(p):''}
  ${p.tip?`<div class="tipbox">${svg('bulb')}<div><b>Dica de quem é daqui</b>${esc(p.tip)}</div></div>`:''}
  ${p.img?`<p class="credit">Foto: ${esc(p.cr)} · Wikimedia Commons</p>`:''}</div>
  <div class="s-bar${p.url||p.wa||p.tel?'':' one'}"><a class="btn sec" href="${maps(p)}" target="_blank" rel="noopener">${svg('nav')}Como chegar</a>${p.url?`<a class="btn pri" href="${p.url}" target="_blank" rel="noopener">${esc(p.ul||'Abrir site')}</a>`:p.wa?`<a class="btn pri" href="https://wa.me/${p.wa}?text=${encodeURIComponent('Olá! Vi vocês no app Lokal e gostaria de fazer uma reserva.')}" target="_blank" rel="noopener">Reservar mesa</a>`:p.tel?`<a class="btn pri" href="tel:+55${p.tel.replace(/\D/g,'')}">${svg('phone')}Ligar</a>`:''}</div>`);
@@ -658,6 +705,9 @@ document.addEventListener('click',e=>{
  if(t.closest('#bsave')&&bk){if(nights(bk.ci,bk.co)<=0)return;trips=[...trips.filter(x=>x.id!==bk.id),{...bk}];store.set('trips',trips);renderProfile();toast('Guardado em Perfil › Minhas reservas');return}
  if(t.closest('#bgo')&&$('#bgo').getAttribute('aria-disabled')==='true'){e.preventDefault();return}
  if(t.id==='sheetBg'||t.closest('#sClose')){closeSheet();return}
+ const cg=t.closest('[data-cupget]');if(cg){getCoupon(cg.dataset.cupget);return}
+ const cs=t.closest('[data-cupshow]');if(cs){openTicket(cs.dataset.cupshow);return}
+ const cu=t.closest('[data-cupuse]');if(cu){const c=cups.find(x=>x.id===cu.dataset.cupuse);if(c){c.used=Date.now();store.set('cups',cups);renderProfile();openTicket(c.id);toast('Cupom marcado como usado')}return}
  const o=t.closest('[data-id]');if(o&&!t.closest('a')){bk=null;openPlace(o.dataset.id);return}
  const sz=t.closest('.sizes button');if(sz){document.documentElement.dataset.size=sz.dataset.size;store.set('size',sz.dataset.size);renderProfile();return}
  if(t.closest('#aa')){const s=document.documentElement.dataset.size;const n=s==='3'?'1':String(+s+1);document.documentElement.dataset.size=n;store.set('size',n);toast(n==='1'?'Letras no tamanho normal':n==='2'?'Letras grandes':'Letras bem grandes');return}
